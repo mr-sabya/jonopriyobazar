@@ -6,12 +6,12 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Sign In | Hybrix - Admin & Dashboard Template</title>
+    <title>Sign In | {{ $siteSetting->website_name ?? config('app.name') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Minimal Admin & Dashboard Template" name="description" />
-    <meta content="Themesbrand" name="author" />
+    <meta content="{{ $siteSetting->website_name }}" name="author" />
     <!-- App favicon -->
-    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="shortcut icon" href="{{ $siteSetting->favicon_url }}">
 
     <!-- Bootstrap Css -->
     <link href="{{ asset('assets/backend/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />

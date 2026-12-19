@@ -63,7 +63,7 @@
                                     <div class="custome-checkbox">
                                         <input class="form-check-input" type="checkbox" wire:model="agree" id="exampleCheckbox2">
                                         <label class="form-check-label" for="exampleCheckbox2">
-                                            <span class="text-muted">I agree to the <a href="#" class="text-decoration-none" style="color: var(--main-green);">Terms &amp; Policy</a></span>
+                                            <span class="text-muted">I agree to the <a href="{{ route('terms') }}" target="_blank" class="text-decoration-none" style="color: var(--main-green);">Terms &amp; Policy</a></span>
                                         </label>
                                     </div>
                                     @error('agree') <small class="text-danger">{{ $message }}</small> @enderror

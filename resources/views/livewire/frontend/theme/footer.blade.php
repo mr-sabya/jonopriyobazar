@@ -5,7 +5,7 @@
                 <div class="col-lg-4 col-md-12 col-sm-12">
                     <div class="widget">
                         <div class="footer_logo">
-                            <a href="#"><img src="{{ url('upload/images', $setting->footer_logo) }}" alt="{{ $setting->website_name }}" /></a>
+                            <a href="{{ route('home') }}"><img src="{{ $setting->footer_logo_url }}" alt="{{ $setting->website_name }}" /></a>
                         </div>
                         <p class="mb-3">জনপ্রিয়বাজার একটি অনলাইন প্রতিষ্ঠান। আমাদের সেবা এখন শুধু খুলনা শহরে পাওয়া যাবে। গ্রাহকরা এলাকার দোকানের মতই অনলাইনে ও জনপ্রিয়বাজার থেকে বাকীতে পণ্য ক্রয়ের সুবিধা ভোগ করতে পারবে। আমরাই প্রথম অনলাইনে বাকীতে পণ্য ক্রয় করার সুবিধা দিচ্ছি। </p>
                         <ul class="contact_info">
@@ -34,7 +34,7 @@
                             <li><a href="{{ route('terms') }}">Terms of Use</a></li>
                             <li><a href="{{ route('refer')}}">Refer Policy</a></li>
                             <li><a href="{{ route('privacy')}}">Privacy Policy</a></li>
-                            <li><a href="#">Contact</a></li>
+                            <li><a href="tel:+8801322882568">Contact</a></li>
                         </ul>
                     </div>
                 </div>
@@ -107,9 +107,9 @@
                 </div>
                 <div class="col-lg-4">
                     <ul class="footer_payment text-center text-lg-right">
-                        <li><a href="#"><img src="{{ url('frontend/images/visa.png') }}" alt="visa"></a></li>
-                        <li><a href="#"><img src="{{ url('frontend/images/master_card.png') }}" alt="master_card"></a></li>
-                        <li><a href="#"><img src="{{ url('frontend/images/amarican_express.png') }}" alt="amarican_express"></a></li>
+                        <li><img src="{{ url('frontend/images/visa.png') }}" alt="visa"></li>
+                        <li><img src="{{ url('frontend/images/master_card.png') }}" alt="master_card"></li>
+                        <li><img src="{{ url('frontend/images/amarican_express.png') }}" alt="amarican_express"></li>
                     </ul>
                 </div>
             </div>

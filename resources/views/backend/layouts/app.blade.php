@@ -6,12 +6,12 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Dashboard | Hybrix - Admin & Dashboard Template</title>
+    <title>Dashboard | {{ $siteSetting->website_name ?? config('app.name') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Minimal Admin & Dashboard Template" name="description" />
-    <meta content="Themesbrand" name="author" />
+    <meta content="{{ $siteSetting->website_name }}" name="author" />
     <!-- App favicon -->
-    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="shortcut icon" href="{{ $siteSetting->favicon_url }}">
 
     <!-- jsvectormap css -->
     <link href="{{ asset('assets/backend/libs/jsvectormap/jsvectormap.min.css') }}" rel="stylesheet" type="text/css" />
@@ -109,11 +109,11 @@
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-sm-6">
-                            © Hybrix.
+                            © {{ date('Y') }} {{ $siteSetting->website_name }}.
                         </div>
                         <div class="col-sm-6">
                             <div class="text-sm-end d-none d-sm-block">
-                                Design & Develop by Themesbrand
+                                {{ $siteSetting->copyright }}
                             </div>
                         </div>
                     </div>

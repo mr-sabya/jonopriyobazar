@@ -7,7 +7,7 @@
             <div class="col-lg-5">
                 <div class="auth-card card bg-primary h-100 rounded-0 rounded-start border-0 d-flex align-items-center justify-content-center overflow-hidden p-4">
                     <div class="auth-image">
-                        <img src="{{ url('assets/backend/images/logo-light-full.png') }}" alt="" height="42" />
+                        <img src="{{ $siteSetting->logo_url }}" alt="{{ $siteSetting->website_name }}" height="42" />
                         <img src="{{ url('assets/backend/images/effect-pattern/auth-effect-2.png') }}" alt="" class="auth-effect-2" />
                         <img src="{{ url('assets/backend/images/effect-pattern/auth-effect.png') }}" alt="" class="auth-effect" />
                         <img src="{{ url('assets/backend/images/effect-pattern/auth-effect.png') }}" alt="" class="auth-effect" />
@@ -19,7 +19,7 @@
                     <div class="card-body p-4 p-sm-5 m-lg-4">
                         <div class="text-center mt-2">
                             <h5 class="text-primary fs-22">Welcome Back !</h5>
-                            <p class="text-muted">Sign in to continue to Hybrix.</p>
+                            <p class="text-muted">Sign in to continue to {{ $siteSetting->website_name }}.</p>
                         </div>
                         <livewire:backend.auth.login />
                     </div>

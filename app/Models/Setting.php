@@ -48,7 +48,7 @@ class Setting extends Model
      */
     public function getLogoUrlAttribute()
     {
-        return $this->logo ? url('upload/images/setting/' . $this->logo) : url('upload/no_image.jpg');
+        return $this->logo ? asset('upload/images/' . $this->logo) : asset('assets/backend/images/logo-dark.png');
     }
 
     /**
@@ -56,7 +56,7 @@ class Setting extends Model
      */
     public function getFooterLogoUrlAttribute()
     {
-        return $this->footer_logo ? url('upload/images/setting/' . $this->footer_logo) : $this->logo_url;
+        return $this->footer_logo ? asset('upload/images/' . $this->footer_logo) : $this->logo_url;
     }
 
     /**
@@ -64,7 +64,7 @@ class Setting extends Model
      */
     public function getFaviconUrlAttribute()
     {
-        return $this->favicon ? url('upload/images/setting/' . $this->favicon) : url('favicon.ico');
+        return $this->favicon ? asset('upload/images/' . $this->favicon) : url('favicon.ico');
     }
 
     /**
@@ -72,7 +72,7 @@ class Setting extends Model
      */
     public function getInvoiceLogoUrlAttribute()
     {
-        return $this->invoice_logo ? url('upload/images/setting/' . $this->invoice_logo) : $this->logo_url;
+        return $this->invoice_logo ? asset('upload/images/' . $this->invoice_logo) : $this->logo_url;
     }
 
     /**
@@ -80,6 +80,6 @@ class Setting extends Model
      */
     public function getOgImageUrlAttribute()
     {
-        return $this->og_image ? url('upload/images/setting/' . $this->og_image) : $this->logo_url;
+        return $this->og_image ? asset('upload/images/' . $this->og_image) : $this->logo_url;
     }
 }

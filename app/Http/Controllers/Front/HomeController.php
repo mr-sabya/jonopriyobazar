@@ -20,6 +20,7 @@ class HomeController extends Controller
 		)
 		->where('is_stock', 1)
 		->orderBy('id', 'DESC')->take(6)->get();
-		return view('front.home.index', compact('products', 'flash_products'));
+		$new_products = Product::where('is_stock', 1)->orderBy('id', 'DESC')->limit(6)->get();
+		return view('front.home.index', compact('products', 'flash_products', 'new_products'));
 	}
 }

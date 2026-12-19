@@ -8,7 +8,13 @@
     <!-- Meta -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta content="Anil z" name="author">
+    <meta content="{{ $setting->website_name }}" name="author">
+    <meta name="theme-color" content="#43a047">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $setting->website_name }}">
+    <meta property="og:title" content="{{ $setting->website_name }} - {{ $setting->tagline }}">
+    <meta property="og:description" content="{{ $setting->meta_desc }}">
+    <meta property="og:image" content="{{ $setting->og_image_url }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $setting->meta_desc }}">
     <meta name="keywords" content="{{ $setting->tags }}">
@@ -24,7 +30,7 @@
     @endif
 
     <!-- Favicon Icon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('frontend/images/favicon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ $setting->favicon ? $setting->favicon_url : asset('frontend/images/favicon.png') }}">
     <!-- Animation CSS -->
     <link rel="stylesheet" href="{{ asset('frontend/css/animate.css') }}">
     <!-- Latest Bootstrap min CSS -->
@@ -83,48 +89,6 @@
     <!-- END LOADER -->
     @endif
 
-    <!-- Home Popup Section -->
-    <div class="modal fade subscribe_popup" id="onload-popup" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true"><i class="ion-ios-close"></i></span>
-                    </button>
-                    <div class="row no-gutters">
-                        <div class="col-sm-7">
-                            <div class="popup_content text-left">
-                                <div class="popup-text">
-                                    <div class="heading_s1">
-                                        <h3>Subscribe Newsletter and Get 25% Discount!</h3>
-                                    </div>
-                                    <p>Subscribe to the newsletter to receive updates about new products.</p>
-                                </div>
-                                <form method="post">
-                                    <div class="form-group">
-                                        <input name="email" required type="email" class="form-control" placeholder="Enter Your Email">
-                                    </div>
-                                    <div class="form-group">
-                                        <button class="btn btn-fill-out btn-block text-uppercase" title="Subscribe" type="submit">Subscribe</button>
-                                    </div>
-                                </form>
-                                <div class="chek-form">
-                                    <div class="custome-checkbox">
-                                        <input class="form-check-input" type="checkbox" name="checkbox" id="exampleCheckbox3" value="">
-                                        <label class="form-check-label" for="exampleCheckbox3"><span>Don't show this popup again!</span></label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-sm-5">
-                            <div class="background_bg h-100" data-img-src="{{ url('frontend/images/popup_img3.jpg') }}"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="modal" id="login_modal" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -156,7 +120,7 @@
                                             me</span></label>
                                 </div>
                             </div>
-                            <a href="#">Forgot password?</a>
+                            <a href="{{ route('forgot.password') }}">Forgot password?</a>
                         </div>
                         <div class="form-group">
                             <button type="submit" class="btn btn-fill-out btn-block">Log

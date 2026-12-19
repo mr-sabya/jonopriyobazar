@@ -50,7 +50,7 @@
             <!-- Title & Quantity -->
             <h6 class="product-name mb-1">
                 <a href="javascript:void(0)" wire:click="$dispatch('loadQuickView', { productId: {{ $product->id }} })" class="text-dark text-decoration-none">
-                    {{ str($product->name)->limit(15) }} ({{ $product->quantity }})
+                    {{ $product->name }} ({{ $product->quantity }})
                 </a>
             </h6>
 

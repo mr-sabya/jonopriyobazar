@@ -42,9 +42,9 @@
                         </td>
                         <td>
                             <span class="small font-weight-bold">
-                                @if($order->payment_option == 'cash')
+                                @if($order->payment_option->value == 'cash')
                                 <i class="fas fa-money-bill-wave text-muted mr-1"></i> Cash
-                                @elseif($order->payment_option == 'wallet')
+                                @elseif($order->payment_option->value == 'wallet')
                                 <i class="fas fa-wallet text-primary mr-1"></i> Wallet
                                 @else
                                 <i class="fas fa-users text-info mr-1"></i> Refer
@@ -53,14 +53,7 @@
                         </td>
                         <td class="text-center">
                             @php
-                            $statusMap = [
-                            0 => ['label' => 'Pending', 'class' => 'badge-warning-light text-warning'],
-                            1 => ['label' => 'Received', 'class' => 'badge-primary-light text-primary'],
-                            2 => ['label' => 'Processing', 'class' => 'badge-info-light text-info'],
-                            3 => ['label' => 'Completed', 'class' => 'badge-success-light text-success'],
-                            4 => ['label' => 'Canceled', 'class' => 'badge-dark-light text-muted'],
-                            ];
-                            $curr = $statusMap[$order->status] ?? ['label' => 'Unknown', 'class' => 'badge-secondary'];
+                            $curr = ['label' => $order->status->label(), 'class' => 'badge-' . $order->status->color()];
                             @endphp
                             <span class="badge {{ $curr['class'] }} px-2 py-2 br-10 w-100" style="max-width: 100px;">
                                 {{ $curr['label'] }}

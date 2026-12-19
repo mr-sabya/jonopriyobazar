@@ -42,6 +42,21 @@ enum OrderStatus: int
     }
 
     /**
+     * Font Awesome icon name for customer-facing badges
+     */
+    public function icon(): string
+    {
+        return match ($this) {
+            self::PENDING    => 'fa-clock',
+            self::RECEIVED   => 'fa-check-circle',
+            self::PACKED     => 'fa-box',
+            self::PROCESSING => 'fa-truck',
+            self::DELIVERED  => 'fa-check-double',
+            self::CANCELED   => 'fa-times-circle',
+        };
+    }
+
+    /**
      * Generate the HTML Badge
      */
     public function badge(): string

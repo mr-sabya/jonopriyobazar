@@ -13,11 +13,11 @@
     <!-- trust strip -->
     <section class="trust-strip">
         <div class="custom-container">
-            <div class="row">
-                <div class="col-6 col-lg-3"><div class="trust-item"><i class="fas fa-truck"></i><div><strong>৳10 Delivery</strong><small>Anywhere in the city</small></div></div></div>
-                <div class="col-6 col-lg-3"><div class="trust-item"><i class="fas fa-undo-alt"></i><div><strong>10 Day Returns</strong><small>Guaranteed</small></div></div></div>
-                <div class="col-6 col-lg-3"><div class="trust-item"><i class="fas fa-wallet"></i><div><strong>Credit Wallet</strong><small>Buy now, pay later</small></div></div></div>
-                <div class="col-6 col-lg-3"><div class="trust-item"><i class="fas fa-gift"></i><div><strong>Refer &amp; Earn</strong><small>Points on every order</small></div></div></div>
+            <div class="trust-bar">
+                <div class="trust-item"><span class="trust-ico"><i class="fas fa-truck"></i></span><div><strong>৳10 Delivery</strong><small>Anywhere in the city</small></div></div>
+                <div class="trust-item"><span class="trust-ico"><i class="fas fa-undo-alt"></i></span><div><strong>10 Day Returns</strong><small>Guaranteed</small></div></div>
+                <div class="trust-item"><span class="trust-ico"><i class="fas fa-wallet"></i></span><div><strong>Credit Wallet</strong><small>Buy now, pay later</small></div></div>
+                <div class="trust-item"><span class="trust-ico"><i class="fas fa-gift"></i></span><div><strong>Refer &amp; Earn</strong><small>Points on every order</small></div></div>
             </div>
         </div>
     </section>
@@ -239,13 +239,41 @@
     @endif
 
     <!-- how it works -->
-    <section class="section small_pt small_pb">
+    <section class="section small_pt small_pb how-works">
         <div class="custom-container">
-            <div class="heading_tab_header"><div class="heading_s2"><h4>How it works</h4></div></div>
+            <div class="how-head">
+                <span class="how-eyebrow">Simple &amp; Fast</span>
+                <h3>How It Works</h3>
+                <p>তিনটি সহজ ধাপে আপনার প্রয়োজনীয় পণ্য পৌঁছে যাবে দোরগোড়ায়</p>
+            </div>
             <div class="row">
-                <div class="col-md-4 mb-3"><div class="step-card"><span>1</span><h5>Choose products</h5><p>Browse categories or write your own custom list.</p></div></div>
-                <div class="col-md-4 mb-3"><div class="step-card"><span>2</span><h5>Place your order</h5><p>Confirm your order in a few taps, no hassle.</p></div></div>
-                <div class="col-md-4 mb-3"><div class="step-card"><span>3</span><h5>Get it delivered</h5><p>Fast home delivery for just ৳10 inside the city.</p></div></div>
+                <div class="col-md-4 step-col">
+                    <div class="step-card">
+                        <span class="step-bgnum">1</span>
+                        <div class="step-icon"><i class="fas fa-shopping-basket"></i></div>
+                        <small class="step-label">Step 1</small>
+                        <h5>Choose products</h5>
+                        <p>Browse categories or write your own custom list.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 step-col">
+                    <div class="step-card">
+                        <span class="step-bgnum">2</span>
+                        <div class="step-icon icon-gold"><i class="fas fa-hand-pointer"></i></div>
+                        <small class="step-label">Step 2</small>
+                        <h5>Place your order</h5>
+                        <p>Confirm your order in a few taps, no hassle.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 step-col">
+                    <div class="step-card">
+                        <span class="step-bgnum">3</span>
+                        <div class="step-icon icon-blue"><i class="fas fa-truck"></i></div>
+                        <small class="step-label">Step 3</small>
+                        <h5>Get it delivered</h5>
+                        <p>Fast home delivery for just ৳10 inside the city.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

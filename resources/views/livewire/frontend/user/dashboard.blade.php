@@ -119,9 +119,7 @@
                             <td><span class="text-capitalize small font-weight-bold">{{ $order->type }}</span></td>
                             <td class="small text-muted">{{ $order->created_at->format('d M, Y') }}</td>
                             <td>
-                                @if($order->status == 0) <span class="badge badge-warning px-2 py-1">Pending</span>
-                                @elseif($order->status == 1) <span class="badge badge-success px-2 py-1">Delivered</span>
-                                @else <span class="badge badge-danger px-2 py-1">Cancelled</span> @endif
+                                <span class="badge badge-{{ $order->status->color() }} px-2 py-1">{{ $order->status->label() }}</span>
                             </td>
                             <td class="px-4 text-right font-weight-bold text-dark">৳{{ $order->grand_total }}</td>
                         </tr>

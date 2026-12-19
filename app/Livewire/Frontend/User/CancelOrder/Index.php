@@ -26,7 +26,7 @@ class Index extends Component
     public function render()
     {
         $orders = Order::where('user_id', Auth::id())
-            ->where('status', 4) // Only Canceled
+            ->where('status', \App\Enums\OrderStatus::CANCELED->value) // Only Canceled
             ->where('type', $this->type)
             ->orderBy('id', 'DESC')
             ->paginate(10);

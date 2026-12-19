@@ -105,15 +105,15 @@
                     <div class="row">
                         <div class="col-md-4 border-end">
                             <h4 class="p-0 m-0 text-muted small fw-bold">On Cash</h4>
-                            <h4 class="fw-bold">৳ {{ number_format($statsOrders->where('payment_option', 'cash')->sum('grand_total'), 2) }}</h4>
+                            <h4 class="fw-bold">৳ {{ number_format($statsOrders->filter(fn($o) => $o->payment_option->value === 'cash')->sum('grand_total'), 2) }}</h4>
                         </div>
                         <div class="col-md-4 border-end">
                             <h4 class="p-0 m-0 text-muted small fw-bold">On Credit</h4>
-                            <h4 class="fw-bold">৳ {{ number_format($statsOrders->where('payment_option', 'wallet')->sum('grand_total'), 2) }}</h4>
+                            <h4 class="fw-bold">৳ {{ number_format($statsOrders->filter(fn($o) => $o->payment_option->value === 'wallet')->sum('grand_total'), 2) }}</h4>
                         </div>
                         <div class="col-md-4">
                             <h4 class="p-0 m-0 text-muted small fw-bold">Refer Balance</h4>
-                            <h4 class="fw-bold">৳ {{ number_format($statsOrders->where('payment_option', 'refer')->sum('grand_total'), 2) }}</h4>
+                            <h4 class="fw-bold">৳ {{ number_format($statsOrders->filter(fn($o) => $o->payment_option->value === 'refer')->sum('grand_total'), 2) }}</h4>
                         </div>
                     </div>
                 </div>
@@ -226,13 +226,12 @@
                                 <td>#{{ $order->invoice }}</td>
                                 <td class="fw-bold">৳ {{ number_format($order->grand_total, 2) }}</td>
                                 <td class="text-uppercase small">
-                                    {{ $order->payment_option == 'cash' ? 'Cash On Delivery' : ($order->payment_option == 'wallet' ? 'Credit Wallet' : 'Refer Wallet') }}
+                                    {{ $order->payment_option->value == 'cash' ? 'Cash On Delivery' : ($order->payment_option->value == 'wallet' ? 'Credit Wallet' : 'Refer Wallet') }}
                                 </td>
                                 <td><span class="badge bg-secondary">{{ $order->type }}</span></td>
                                 <td>
                                     @php
-                                    $stMap = [0=>['Pending','warning'], 1=>['Received','primary'], 2=>['Packed','info'], 3=>['Delivered','success'], 4=>['Canceled','danger']];
-                                    $curr = $stMap[$order->status] ?? ['Unknown','secondary'];
+                                    $curr = [$order->status->label(), $order->status->color()];
                                     @endphp
                                     <span class="badge bg-{{ $curr[1] }}">{{ $curr[0] }}</span>
                                 </td>

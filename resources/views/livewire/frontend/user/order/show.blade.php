@@ -16,8 +16,8 @@
                             <div class="col-6 text-right">
                                 
 
-                                @if($order->status != 4)
-                                <a class="btn btn-warning br-10 {{ $order->status < 2 ? '' : 'disabled' }}"
+                                @if($order->status !== \App\Enums\OrderStatus::CANCELED)
+                                <a class="btn btn-warning br-10 {{ $order->status->value < 2 ? '' : 'disabled' }}"
                                     href="{{ route('user.order.cencel.create', $order->invoice) }}" wire:navigate>
                                     <i class="fas fa-times-circle mr-1"></i> Cancel Order
                                 </a>
@@ -117,7 +117,7 @@
                                             </div>
                                         </td>
                                         <td class="text-center">
-                                            @if($order->payment_option == 'wallet')
+                                            @if($order->payment_option->value == 'wallet')
                                             {{ $item->product->actual_price }}৳
                                             @else
                                             {{ $item->product->sale_price }}৳
@@ -143,9 +143,9 @@
                             <div class="order_review shadow-sm br-15 p-4 bg-white h-100">
                                 <h4 class="mb-4">Order Tracking</h4>
                                 <div class="track mb-5">
-                                    <div class="step {{ $order->status >= 1 ? 'active' : '' }}"> <span class="icon"> <i class="fa fa-check"></i> </span> <span class="text small">Confirmed</span> </div>
-                                    <div class="step {{ $order->status >= 2 ? 'active' : '' }}"> <span class="icon"> <i class="fa fa-spinner"></i> </span> <span class="text small">Processing</span> </div>
-                                    <div class="step {{ $order->status >= 3 ? 'active' : '' }}"> <span class="icon"> <i class="fa fa-box"></i> </span> <span class="text small">Delivered</span> </div>
+                                    <div class="step {{ $order->status !== \App\Enums\OrderStatus::CANCELED && $order->status->value >= 1 ? 'active' : '' }}"> <span class="icon"> <i class="fa fa-check"></i> </span> <span class="text small">Confirmed</span> </div>
+                                    <div class="step {{ $order->status !== \App\Enums\OrderStatus::CANCELED && $order->status->value >= 2 ? 'active' : '' }}"> <span class="icon"> <i class="fa fa-spinner"></i> </span> <span class="text small">Processing</span> </div>
+                                    <div class="step {{ $order->status === \App\Enums\OrderStatus::DELIVERED ? 'active' : '' }}"> <span class="icon"> <i class="fa fa-box"></i> </span> <span class="text small">Delivered</span> </div>
                                 </div>
 
                             </div>

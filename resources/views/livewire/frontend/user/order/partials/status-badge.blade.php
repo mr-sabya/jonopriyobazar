@@ -1,40 +1,9 @@
 @php
-/**
-* Map order status integers to human-readable labels and CSS classes.
-* 0: Pending, 1: Received, 2: Processing, 3: Completed, 4: Canceled
-*/
-$statusMap = [
-0 => [
-'label' => 'Pending',
-'class' => 'badge-warning-light text-warning',
-'icon' => 'fa-clock'
-],
-1 => [
-'label' => 'Received',
-'class' => 'badge-primary-light text-primary',
-'icon' => 'fa-check-circle'
-],
-2 => [
-'label' => 'Processing',
-'class' => 'badge-info-light text-info',
-'icon' => 'fa-spinner fa-spin'
-],
-3 => [
-'label' => 'Completed',
-'class' => 'badge-success-light text-success',
-'icon' => 'fa-check-double'
-],
-4 => [
-'label' => 'Canceled',
-'class' => 'badge-dark-light text-muted',
-'icon' => 'fa-times-circle'
-],
-];
-
-$currentStatus = $statusMap[$order->status] ?? [
-'label' => 'Unknown',
-'class' => 'badge-secondary',
-'icon' => 'fa-question-circle'
+/** Order::status is the OrderStatus enum: label, colour and icon all come from it. */
+$currentStatus = [
+    'label' => $order->status->label(),
+    'class' => 'badge-' . $order->status->color(),
+    'icon'  => $order->status->icon(),
 ];
 @endphp
 

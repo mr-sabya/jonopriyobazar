@@ -1,4 +1,6 @@
-<div class="login_register_wrap section">
+<div class="login_register_wrap section auth-page">
+    @include('livewire.frontend.auth.partials.scene')
+
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-xl-6 col-md-10">

@@ -59,22 +59,4 @@
     </div>
 </section>
 
-<section class="quick-services">
-    <div class="custom-container">
-        <div class="hero-services">
-            <a href="{{ route('medicine.index') }}" class="hero-service" wire:navigate>
-                <span class="hs-icon bg-red"><i class="fas fa-pills"></i></span>
-                <span class="hs-text"><strong>Medicine</strong><small>Order your medicines easily</small></span>
-            </a>
-            <a href="{{ route('electricity.index') }}" class="hero-service" wire:navigate>
-                <span class="hs-icon bg-yellow"><i class="fas fa-bolt"></i></span>
-                <span class="hs-text"><strong>Electricity Bill</strong><small>Pay your bill from home</small></span>
-            </a>
-            <a href="{{ route('custom.order') }}" class="hero-service" wire:navigate>
-                <span class="hs-icon bg-green"><i class="fas fa-clipboard-list"></i></span>
-                <span class="hs-text"><strong>Custom Order</strong><small>Write your own grocery list</small></span>
-            </a>
-        </div>
-    </div>
-</section>
 </div>

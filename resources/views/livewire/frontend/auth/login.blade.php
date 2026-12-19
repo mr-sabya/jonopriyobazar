@@ -1,72 +1,56 @@
-<div class="login_register_wrap section" style="background: #f0f4f3; min-height: 90vh; display: flex; align-items: center; padding: 40px 0;">
+<div class="login_register_wrap section auth-page">
+    @include('livewire.frontend.auth.partials.scene')
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-xl-5 col-lg-6 col-md-8">
-                <div class="login_wrap animate-up">
-                    <div class="padding_eight_all p-4 p-md-5">
-                        <div class="heading_s1 text-center mb-5">
-                            <h2 class="mb-2" style="font-weight: 800; color: #1a1a1a; letter-spacing: -1px;">Welcome Back</h2>
-                            <p class="text-muted">Enter your credentials to access your account</p>
+            <div class="col-xl-4 col-lg-5 col-md-7 col-sm-10">
+                <div class="login_wrap auth-compact">
+                    <div class="auth-card-body">
+                        <div class="auth-head">
+                            <div class="auth-badge"><i class="fas fa-user-lock"></i></div>
+                            <h2>Welcome Back</h2>
+                            <p>Log in to your account</p>
                             @error('otp_error')
-                            <div class="alert alert-danger py-2 border-0 small">{{ $message }}</div>
+                            <div class="alert alert-danger py-1 border-0 small mt-2 mb-0">{{ $message }}</div>
                             @enderror
                         </div>
 
                         <form wire:submit.prevent="login">
-                            <!-- Phone Field -->
-                            <div class="form-group mb-4">
-                                <label class="small fw-bold text-uppercase text-muted mb-2">Phone Number</label>
-                                <input type="text"
-                                    class="form-control @error('phone') is-invalid @enderror"
-                                    wire:model="phone"
-                                    placeholder="e.g. 017XXXXXXXX">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" class="form-control @error('phone') is-invalid @enderror" wire:model="phone" placeholder="e.g. 017XXXXXXXX">
                                 @error('phone') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
 
-                            <!-- Password Field -->
-                            <div class="form-group mb-4">
-                                <label class="small fw-bold text-uppercase text-muted mb-2">Password</label>
-                                <input type="password"
-                                    class="form-control @error('password') is-invalid @enderror"
-                                    wire:model="password"
-                                    placeholder="••••••••">
+                            <div class="form-group">
+                                <label>Password</label>
+                                <div class="password-wrapper" x-data="{ show: false }">
+                                    <input :type="show ? 'text' : 'password'" class="form-control @error('password') is-invalid @enderror" wire:model="password" placeholder="••••••••">
+                                    <button type="button" class="password-toggle" @click="show = !show" :aria-label="show ? 'Hide password' : 'Show password'" tabindex="-1">
+                                        <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                    </button>
+                                </div>
                                 @error('password') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
 
-                            <!-- Footer Actions -->
-                            <div class="login_footer form-group mb-4 d-flex justify-content-between align-items-center">
-                                <div class="chek-form">
-                                    <div class="custome-checkbox">
-                                        <input class="form-check-input" type="checkbox" wire:model="remember" id="exampleCheckbox1">
-                                        <label class="form-check-label" for="exampleCheckbox1"><span class="text-muted">Remember me</span></label>
-                                    </div>
+                            <div class="auth-row">
+                                <div class="custome-checkbox">
+                                    <input class="form-check-input" type="checkbox" wire:model="remember" id="exampleCheckbox1">
+                                    <label class="form-check-label" for="exampleCheckbox1"><span class="text-muted">Remember me</span></label>
                                 </div>
-                                <a href="{{ route('forgot.password')}}" wire:navigate class="small fw-bold text-decoration-none" style="color: var(--main-green);">Forgot password?</a>
+                                <a href="{{ route('forgot.password')}}" wire:navigate class="auth-link">Forgot password?</a>
                             </div>
 
-                            <!-- Submit Button -->
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-login btn-block text-white w-100">
-                                    <span wire:loading.remove wire:target="login">
-                                        Log in <i class="ti-arrow-right ms-2"></i>
-                                    </span>
-                                    <span wire:loading wire:target="login">
-                                        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                                        Checking...
-                                    </span>
-                                </button>
-                            </div>
+                            <button type="submit" class="btn btn-login btn-block text-white w-100">
+                                <span wire:loading.remove wire:target="login">Log in <i class="ti-arrow-right ms-2"></i></span>
+                                <span wire:loading wire:target="login">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Checking...
+                                </span>
+                            </button>
                         </form>
 
-                        <div class="different_login">
-                            <span>Or</span>
-                        </div>
-
-                        <div class="form-note text-center">
-                            <span class="text-muted">New to our platform?</span>
-                            <a href="{{ route('register')}}" wire:navigate class="fw-bold ms-1" style="color: var(--main-green); text-decoration: none;">
-                                Create An Account
-                            </a>
+                        <div class="auth-foot">
+                            <span class="text-muted">New here?</span>
+                            <a href="{{ route('register')}}" wire:navigate class="auth-link">Create an account</a>
                         </div>
                     </div>
                 </div>

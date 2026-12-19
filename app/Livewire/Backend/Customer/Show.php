@@ -39,7 +39,7 @@ class Show extends Component
         $addresses = Address::with(['city', 'thana', 'district'])->where('user_id', $user->id)->get();
         
         // Stats Orders (Status 3 - Delivered) - Used for the 0 ৳ calculations
-        $statsOrders = Order::where('user_id', $user->id)->where('status', 3)->get();
+        $statsOrders = Order::where('user_id', $user->id)->where('status', \App\Enums\OrderStatus::DELIVERED->value)->get();
         
         // Paginated Refer List
         $referredUsers = User::where('referral_id', $user->id)->latest()->paginate(10, ['*'], 'referPage');

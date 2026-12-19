@@ -34,13 +34,13 @@ class SaleReportController extends Controller
 
 
 			if($type == 'all' && $payment_option == 'all'){
-				$orders = Order::whereBetween('created_at', [$from, $to])->where('status', 3)->latest()->get();
+				$orders = Order::whereBetween('created_at', [$from, $to])->where('status', \App\Enums\OrderStatus::DELIVERED->value)->latest()->get();
 			}elseif($type == 'all'){
-				$orders = Order::whereBetween('created_at', [$from, $to])->where('payment_option', $request->payment_option)->where('status', 3)->latest()->get();
+				$orders = Order::whereBetween('created_at', [$from, $to])->where('payment_option', $request->payment_option)->where('status', \App\Enums\OrderStatus::DELIVERED->value)->latest()->get();
 			}elseif($payment_option == 'all'){
-				$orders = Order::whereBetween('created_at', [$from, $to])->where('type', $request->type)->where('status', 3)->latest()->get();
+				$orders = Order::whereBetween('created_at', [$from, $to])->where('type', $request->type)->where('status', \App\Enums\OrderStatus::DELIVERED->value)->latest()->get();
 			}else{
-				$orders = Order::whereBetween('created_at', [$from, $to])->where('payment_option', $request->payment_option)->where('type', $request->type)->where('status', 3)->latest()->get();
+				$orders = Order::whereBetween('created_at', [$from, $to])->where('payment_option', $request->payment_option)->where('type', $request->type)->where('status', \App\Enums\OrderStatus::DELIVERED->value)->latest()->get();
 			}
 
 			return datatables()->of($orders)

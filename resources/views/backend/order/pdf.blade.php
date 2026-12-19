@@ -49,11 +49,11 @@
                         <h3><strong>{{ $order->customer['name']}}</strong></h3>
                         <p style="font-size: 12px">Date: {{ date('d-m-Y', strtotime($order->created_at)) }}</p>
                         <p style="font-size: 12px">Payment By:
-                            @if($order->payment_option == 'cash')
+                            @if($order->payment_option->value == 'cash')
                             Cash On Delievery
-                            @elseif($order->payment_option == 'wallet')
+                            @elseif($order->payment_option->value == 'wallet')
                             Credit Wallet
-                            @elseif ($order->payment_option == 'refer')
+                            @elseif ($order->payment_option->value == 'refer')
                             Refer Wallet
                         @endif</p>
                     </td>
@@ -111,7 +111,7 @@
                                     <td style="text-align: center;">{{ $item->product['name'] }} - {{ $item->product['quantity']}}</td>
                                     <td style="text-align: center;">{{ $item->quantity }}</td>
                                     <td style="text-align: right;">
-                                        @if($order->payment_option =='wallet')
+                                        @if($order->payment_option->value == 'wallet')
                                         {{ $item->product['actual_price'] }} tk.
                                         @else
                                         {{ $item->product['sale_price'] }} tk.

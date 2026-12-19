@@ -140,7 +140,7 @@
                             <tr>
                                 <td class="ps-4 fw-bold small text-dark">{{ $ro->user->name ?? 'Guest' }}</td>
                                 <td><span class="badge text-bg-light border small px-3">{{ ucfirst($ro->type) }}</span></td>
-                                <td><span class="badge {{ $ro->status == 3 ? 'text-bg-success' : 'text-bg-warning' }} rounded-pill px-3">{{ $ro->status == 3 ? 'Delivered' : 'Pending' }}</span></td>
+                                <td><span class="badge {{ $ro->status === \App\Enums\OrderStatus::DELIVERED ? 'text-bg-success' : 'text-bg-warning' }} rounded-pill px-3">{{ $ro->status->label() }}</span></td>
                                 <td class="pe-4 text-muted small">{{ $ro->created_at->diffForHumans() }}</td>
                             </tr>
                             @endforeach

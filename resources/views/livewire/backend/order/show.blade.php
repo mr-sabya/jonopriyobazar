@@ -35,7 +35,7 @@
                             <p class="small text-muted mb-1"><i class="fas fa-phone me-2 text-primary"></i>{{ $order->customer['phone'] }}</p>
                             <p class="small text-muted mb-3">
                                 <i class="fas fa-wallet me-2 text-success"></i>
-                                <span class="text-capitalize">{{ $order->payment_option }} Payment</span>
+                                <span class="text-capitalize">{{ $order->payment_option->label() }}</span>
                             </p>
                         </div>
                     </div>
@@ -69,7 +69,7 @@
                                 <td class="fw-bold text-muted">{{ $item->quantity }}</td>
                                 <td class="text-end">
                                     @php
-                                    $unitPrice = $order->payment_option == 'wallet' ? $item->product['actual_price'] : $item->product['sale_price'];
+                                    $unitPrice = $order->payment_option->value == 'wallet' ? $item->product['actual_price'] : $item->product['sale_price'];
                                     @endphp
                                     {{ number_format($unitPrice, 2) }}
                                 </td>

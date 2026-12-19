@@ -50,8 +50,8 @@
                         </td>
                         <td>
                             <span class="small font-weight-bold">
-                                @if($order->payment_option == 'cash') Cash
-                                @elseif($order->payment_option == 'wallet') Wallet
+                                @if($order->payment_option->value == 'cash') Cash
+                                @elseif($order->payment_option->value == 'wallet') Wallet
                                 @else Refer @endif
                             </span>
                         </td>

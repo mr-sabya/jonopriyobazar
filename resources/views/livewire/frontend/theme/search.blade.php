@@ -1,5 +1,6 @@
 <div class="flex-grow-1 mx-3 mx-lg-5 search-wrapper">
-    <form wire:submit.prevent="search" class="position-relative">
+    <form wire:submit.prevent="search" class="position-relative search-form">
+        <i class="lnr lnr-magnifier search-lead"></i>
         <input
             type="text"
             wire:model.live.debounce.300ms="query"

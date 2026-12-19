@@ -1,117 +1,76 @@
-<footer class="bg_gray">
-    <div class="footer_top small_pt pb_20">
+<footer class="site-footer">
+    <div class="footer-main">
         <div class="custom-container">
             <div class="row">
-                <div class="col-lg-4 col-md-12 col-sm-12">
-                    <div class="widget">
-                        <div class="footer_logo">
-                            <a href="{{ route('home') }}"><img src="{{ $setting->footer_logo_url }}" alt="{{ $setting->website_name }}" /></a>
-                        </div>
-                        <p class="mb-3">জনপ্রিয়বাজার একটি অনলাইন প্রতিষ্ঠান। আমাদের সেবা এখন শুধু খুলনা শহরে পাওয়া যাবে। গ্রাহকরা এলাকার দোকানের মতই অনলাইনে ও জনপ্রিয়বাজার থেকে বাকীতে পণ্য ক্রয়ের সুবিধা ভোগ করতে পারবে। আমরাই প্রথম অনলাইনে বাকীতে পণ্য ক্রয় করার সুবিধা দিচ্ছি। </p>
-                        <ul class="contact_info">
-                            <li>
-                                <i class="ti-location-pin"></i>
-                                <p>160/11, Sonadanga Residential Area, 1st Phase, Khulna-9100</p>
-                            </li>
-                            <li>
-                                <i class="ti-email"></i>
-                                <a href="mailto:jonopriyobazar@gmail.com">jonopriyobazar@gmail.com</a>
-                            </li>
-                            <li>
-                                <i class="ti-mobile"></i>
-                                <p>+88 01322 882568</p>
-                            </li>
-
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-md-4 col-sm-6">
-                    <div class="widget">
-                        <h6 class="widget_title">Useful Links</h6>
-                        <ul class="widget_links">
-                            <li><a href="{{ route('about') }}">About Us</a></li>
-                            <li><a href="{{ route('faq') }}">FAQ</a></li>
-                            <li><a href="{{ route('terms') }}">Terms of Use</a></li>
-                            <li><a href="{{ route('refer')}}">Refer Policy</a></li>
-                            <li><a href="{{ route('privacy')}}">Privacy Policy</a></li>
-                            <li><a href="tel:+8801322882568">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="widget">
-                        <div class="icon_box icon_box_style2">
-
-                            <div class="icon">
-                                <img src="{{ url('frontend/images/homdelivery.png')}}" style="width: 50px" />
-                            </div>
-
-                            <div class="icon_box_content">
-                                <h5>Delivery Charge 10 Taka in City</h5>
-                            </div>
-                        </div>
-
-
-
-                        <div class="icon_box icon_box_style2">
-                            <div class="icon">
-                                <img src="{{ url('frontend/images/money_back.png')}}" style="width: 50px" />
-                            </div>
-                            <div class="icon_box_content">
-                                <h5>10 Day Returns Guarantee</h5>
-                            </div>
-                        </div>
-                        <div class="icon_box icon_box_style2">
-                            <div class="icon">
-                                <img src="{{ url('frontend/images/wallet.png')}}" style="width: 50px" />
-                            </div>
-                            <div class="icon_box_content">
-                                <h5>Benefit of Credit Wallet</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-2">
-                    <div class="widget">
-                        <h6 class="widget_title">Support & Help</h6>
-                        <ul class="contact_info">
-                            <li>
-                                <i class="ti-mobile"></i>
-                                <p>+88 01322 882568</p>
-                            </li>
-                        </ul>
+                <!-- Brand -->
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <a href="{{ route('home') }}" class="footer-logo" wire:navigate>
+                        <img src="{{ $setting->footer_logo_url }}" alt="{{ $setting->website_name }}" />
+                    </a>
+                    <p class="footer-about">জনপ্রিয়বাজার একটি অনলাইন প্রতিষ্ঠান। আমাদের সেবা এখন শুধু খুলনা শহরে পাওয়া যাবে। গ্রাহকরা এলাকার দোকানের মতই অনলাইনে ও জনপ্রিয়বাজার থেকে বাকীতে পণ্য ক্রয়ের সুবিধা ভোগ করতে পারবে। আমরাই প্রথম অনলাইনে বাকীতে পণ্য ক্রয় করার সুবিধা দিচ্ছি।</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/jonopriyobazar.com.khulna" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.youtube.com/channel/UCU3gcuwLF7jfkptvghi66Og" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
 
+                <!-- Links -->
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <h6 class="footer-title">Useful Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="{{ route('about') }}">About Us</a></li>
+                        <li><a href="{{ route('faq') }}">FAQ</a></li>
+                        <li><a href="{{ route('terms') }}">Terms of Use</a></li>
+                        <li><a href="{{ route('refer')}}">Refer Policy</a></li>
+                        <li><a href="{{ route('privacy')}}">Privacy Policy</a></li>
+                        <li><a href="tel:+8801322882568">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                    <h6 class="footer-title">Our Services</h6>
+                    <ul class="footer-links">
+                        <li><a href="{{ route('product.index') }}">Shop Groceries</a></li>
+                        <li><a href="{{ route('custom.order') }}">Custom Order</a></li>
+                        <li><a href="{{ route('medicine.index') }}">Medicine</a></li>
+                        <li><a href="{{ route('electricity.index') }}">Electricity Bill Payment</a></li>
+                        <li><a href="{{ route('user.wallet.index') }}">Credit Wallet</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h6 class="footer-title">Get In Touch</h6>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>160/11, Sonadanga Residential Area, 1st Phase, Khulna-9100</span></li>
+                        <li><i class="fas fa-phone-alt"></i><a href="tel:+8801322882568">+88 01322 882568</a></li>
+                        <li><i class="fas fa-envelope"></i><a href="mailto:jonopriyobazar@gmail.com">jonopriyobazar@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Promises -->
+            <div class="footer-promises">
+                <div><img src="{{ url('frontend/images/homdelivery.png') }}" alt=""><span>Delivery Charge 10 Taka in City</span></div>
+                <div><img src="{{ url('frontend/images/money_back.png') }}" alt=""><span>10 Day Returns Guarantee</span></div>
+                <div><img src="{{ url('frontend/images/wallet.png') }}" alt=""><span>Benefit of Credit Wallet</span></div>
             </div>
         </div>
     </div>
 
-    <div class="bottom_footer border-top-tran">
+    <div class="footer-bottom">
         <div class="custom-container">
-            <div class="row">
-                <div class="col-lg-4">
-                    <p class="mb-lg-0 text-center">{!! $setting->copyright !!}</p>
-                    <p class="mb-lg-0 text-center">Developed By : <a href="https://www.facebook.com/sabya.info" target="_blank">Sabya Roy</a></p>
+            <div class="footer-bottom-row">
+                <div class="footer-copy">
+                    <div>{!! $setting->copyright !!}</div>
+                    <div>Developed By : <a href="https://www.facebook.com/sabya.info" target="_blank" rel="noopener">Sabya Roy</a></div>
                 </div>
-                <div class="col-lg-4 order-lg-first">
-                    <div class="widget mb-lg-0">
-                        <ul class="social_icons text-center text-lg-left">
-                            <li><a href="https://www.facebook.com/jonopriyobazar.com.khulna" target="_blank" class="sc_facebook"><i class="fab fa-facebook"></i></a></li>
-                            <li><a href="https://www.youtube.com/channel/UCU3gcuwLF7jfkptvghi66Og" class="sc_youtube" target="_blank"><i class="fab fa-youtube"></i></a></li>
-                            <!-- <li><a href="#" class="sc_google"><i class="ion-social-googleplus"></i></a></li>
-                                <li><a href="#" class="sc_youtube"><i class="ion-social-youtube-outline"></i></a></li>
-                                <li><a href="#" class="sc_instagram"><i class="ion-social-instagram-outline"></i></a></li> -->
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <ul class="footer_payment text-center text-lg-right">
-                        <li><img src="{{ url('frontend/images/visa.png') }}" alt="visa"></li>
-                        <li><img src="{{ url('frontend/images/master_card.png') }}" alt="master_card"></li>
-                        <li><img src="{{ url('frontend/images/amarican_express.png') }}" alt="amarican_express"></li>
-                    </ul>
-                </div>
+                <ul class="footer-pay">
+                    <li><img src="{{ url('frontend/images/visa.png') }}" alt="visa"></li>
+                    <li><img src="{{ url('frontend/images/master_card.png') }}" alt="master_card"></li>
+                    <li><img src="{{ url('frontend/images/amarican_express.png') }}" alt="amarican_express"></li>
+                </ul>
             </div>
         </div>
     </div>

@@ -41,6 +41,21 @@
                         <span class="d-none d-md-inline ml-2">Sign in / Sign up</span>
                     </a>
                     @else
+                    @php
+                        $unread = Auth::user()->unreadNotifications->count();
+                        $wishCount = Auth::user()->wishlist->count();
+                    @endphp
+                    <a href="{{ route('user.notification.index') }}" wire:navigate class="hdr-icon" title="Notifications" aria-label="Notifications">
+                        <i class="far fa-bell"></i>
+                        @if($unread > 0)<span class="hdr-badge">{{ $unread > 99 ? '99+' : $unread }}</span>@endif
+                    </a>
+                    <a href="{{ route('wishlist.index') }}" wire:navigate class="hdr-icon" title="Wishlist" aria-label="Wishlist">
+                        <i class="far fa-heart"></i>
+                        @if($wishCount > 0)<span class="hdr-badge">{{ $wishCount > 99 ? '99+' : $wishCount }}</span>@endif
+                    </a>
+                    <a href="{{ route('user.wallet.index') }}" wire:navigate class="hdr-icon d-none d-md-flex" title="My Wallet" aria-label="My Wallet">
+                        <i class="fas fa-wallet"></i>
+                    </a>
                     <div class="dropdown">
                         <button class="btn btn-outline-light btn-sm dropdown-toggle hdr-account" type="button" data-toggle="dropdown">
                             <i class="lnr lnr-user"></i> <span class="d-none d-md-inline ml-2">{{ Auth::user()->name }}</span>
@@ -105,7 +120,17 @@
             @auth
             <a href="{{ route('user.dashboard') }}" wire:navigate><i class="fas fa-user-circle"></i> Dashboard</a>
             <a href="{{ route('wishlist.index') }}" wire:navigate><i class="fas fa-heart"></i> Wishlist</a>
+            <a href="{{ route('user.notification.index') }}" wire:navigate><i class="fas fa-bell"></i> Notifications</a>
             @endauth
         </nav>
     </aside>
+
+    <!-- Mobile bottom navigation -->
+    <nav class="m-bottom-nav d-lg-none" aria-label="Main navigation">
+        <a href="{{ route('home') }}" wire:navigate class="{{ Route::is('home') ? 'active' : '' }}"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="{{ route('category.index') }}" wire:navigate class="{{ Route::is('category.*') ? 'active' : '' }}"><i class="fas fa-th-large"></i><span>Category</span></a>
+        <a href="{{ route('product.index') }}" wire:navigate class="{{ Route::is('product.index') ? 'active' : '' }}"><i class="fas fa-store"></i><span>Shop</span></a>
+        <a href="{{ route('user.wallet.index') }}" wire:navigate class="{{ Route::is('user.wallet.*') ? 'active' : '' }}"><i class="fas fa-wallet"></i><span>Wallet</span></a>
+        <button type="button" @click="menu = true"><i class="fas fa-bars"></i><span>Menu</span></button>
+    </nav>
 </header>

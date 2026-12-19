@@ -1,3 +1,4 @@
+<div>
 <section class="hero-section" wire:ignore>
     <div class="custom-container">
         <div class="row">
@@ -33,26 +34,47 @@
                 </div>
             </div>
 
-            <!-- Quick services -->
+            <!-- Side promo banners -->
             <div class="col-lg-4">
-                <div class="hero-services">
-                    <a href="{{ route('medicine.index') }}" class="hero-service" wire:navigate>
-                        <span class="hs-icon bg-red"><i class="fas fa-pills"></i></span>
-                        <span class="hs-text"><strong>Medicine</strong><small>Order your medicines easily</small></span>
-                        <i class="fas fa-chevron-right hs-arrow"></i>
+                <div class="hero-side">
+                    <a href="{{ route('product.index') }}" class="promo-tile tile-green" wire:navigate>
+                        <span class="tile-text">
+                            <small>Fresh &amp; Daily</small>
+                            <strong>Groceries at your door</strong>
+                            <em>৳10 delivery in city <i class="fas fa-arrow-right"></i></em>
+                        </span>
+                        <img src="{{ asset('frontend/images/promo-grocery.svg') }}" alt="" loading="lazy">
                     </a>
-                    <a href="{{ route('electricity.index') }}" class="hero-service" wire:navigate>
-                        <span class="hs-icon bg-yellow"><i class="fas fa-bolt"></i></span>
-                        <span class="hs-text"><strong>Electricity Bill</strong><small>Pay your bill from home</small></span>
-                        <i class="fas fa-chevron-right hs-arrow"></i>
-                    </a>
-                    <a href="{{ route('custom.order') }}" class="hero-service" wire:navigate>
-                        <span class="hs-icon bg-green"><i class="fas fa-clipboard-list"></i></span>
-                        <span class="hs-text"><strong>Custom Order</strong><small>Write your own grocery list</small></span>
-                        <i class="fas fa-chevron-right hs-arrow"></i>
+                    <a href="{{ route('user.wallet.index') }}" class="promo-tile tile-gold" wire:navigate>
+                        <span class="tile-text">
+                            <small>Credit Wallet</small>
+                            <strong>বাকীতে কিনুন, সহজে পরিশোধ করুন</strong>
+                            <em>Explore wallet <i class="fas fa-arrow-right"></i></em>
+                        </span>
+                        <img src="{{ asset('frontend/images/promo-wallet.svg') }}" alt="" loading="lazy">
                     </a>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<section class="quick-services">
+    <div class="custom-container">
+        <div class="hero-services">
+            <a href="{{ route('medicine.index') }}" class="hero-service" wire:navigate>
+                <span class="hs-icon bg-red"><i class="fas fa-pills"></i></span>
+                <span class="hs-text"><strong>Medicine</strong><small>Order your medicines easily</small></span>
+            </a>
+            <a href="{{ route('electricity.index') }}" class="hero-service" wire:navigate>
+                <span class="hs-icon bg-yellow"><i class="fas fa-bolt"></i></span>
+                <span class="hs-text"><strong>Electricity Bill</strong><small>Pay your bill from home</small></span>
+            </a>
+            <a href="{{ route('custom.order') }}" class="hero-service" wire:navigate>
+                <span class="hs-icon bg-green"><i class="fas fa-clipboard-list"></i></span>
+                <span class="hs-text"><strong>Custom Order</strong><small>Write your own grocery list</small></span>
+            </a>
+        </div>
+    </div>
+</section>
+</div>

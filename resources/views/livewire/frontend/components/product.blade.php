@@ -16,6 +16,7 @@
             <!-- Image -->
             <a href="javascript:void(0)" wire:click="$dispatch('loadQuickView', { productId: {{ $product->id }} })" class="d-block">
                 <img src="{{ $product->image_url }}"
+                    onerror="this.onerror=null;this.src='{{ $product->image_fallback_url }}'"
                     alt="{{ $product->name }}"
                     class="img-fluid main-img">
             </a>

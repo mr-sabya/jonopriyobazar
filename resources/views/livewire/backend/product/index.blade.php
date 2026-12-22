@@ -202,7 +202,7 @@
                                 <td><input type="checkbox" class="form-check-input" value="{{ $product->id }}" wire:model.live="selected"></td>
                                 <td class="text-muted">#{{ $product->id }}</td>
                                 <td>
-                                    <img src="{{ $product->image_url }}" class="pthumb" loading="lazy" alt="">
+                                    <img src="{{ $product->image_url }}" onerror="this.onerror=null;this.src='{{ $product->image_fallback_url }}'" class="pthumb" loading="lazy" alt="">
                                 </td>
                                 <td style="min-width:220px">
                                     <div class="fw-bold">{{ $product->name }}</div>

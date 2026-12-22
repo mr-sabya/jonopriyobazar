@@ -77,12 +77,20 @@ class Product extends Model
      */
     public function getImageUrlAttribute()
     {
-        $path = 'upload/images/' . $this->image;
-
-        if (!empty($this->image) && File::exists(public_path($path))) {
-            return asset($path);
+        // No disk check: the browser falls back to the demo image via onerror
+        // (see image_fallback_url) so a wrong public_path() can't hide real images.
+        if (!empty($this->image)) {
+            return asset('upload/images/' . $this->image);
         }
 
+        return $this->image_fallback_url;
+    }
+
+    /**
+     * Accessor: Placeholder used when the product image is missing.
+     */
+    public function getImageFallbackUrlAttribute()
+    {
         return asset('assets/frontend/images/demo-image.png');
     }
 

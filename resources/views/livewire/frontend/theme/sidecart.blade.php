@@ -37,7 +37,7 @@
                     </div>
 
                     <div class="product-thumb">
-                        <img src="{{ $cart->product->image_url }}" alt="{{ $cart->product->name }}">
+                        <img src="{{ $cart->product->image_url }}" onerror="this.onerror=null;this.src='{{ $cart->product->image_fallback_url }}'" alt="{{ $cart->product->name }}">
                        
                     </div>
 

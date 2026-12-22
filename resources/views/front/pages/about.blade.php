@@ -37,7 +37,7 @@
                     
                     <div class="icon_box_content">
                         <div class="text-center">
-                            <img src="{{ url('frontend/images/fast delivert.png')}}" style="width: 50%"/>
+                            <img src="{{ url('assets/frontend/images/fast delivert.png')}}" style="width: 50%"/>
                         </div>
                         <h5>খুলনা সিটির মধ্যে মাত্র ১ ঘন্টায় ডেলিভারী।</h5>
                     </div>
@@ -47,7 +47,7 @@
                 <div class="icon_box icon_box_style4 box_shadow1">
                     <div class="icon_box_content">
                         <div class="text-center">
-                            <img src="{{ url('frontend/images/like.png')}}" style="width: 50%"/>
+                            <img src="{{ url('assets/frontend/images/like.png')}}" style="width: 50%"/>
                         </div>
                         <h5>মানসম্মত পণ্য গ্রাহককে প্রদান করাই আমাদের লক্ষ্য।</h5>
                     </div>
@@ -58,7 +58,7 @@
                     
                     <div class="icon_box_content">
                         <div class="text-center">
-                            <img src="{{ url('frontend/images/gift.png')}}" style="width: 50%"/>
+                            <img src="{{ url('assets/frontend/images/gift.png')}}" style="width: 50%"/>
                         </div>
                         <h5>আমাদের সকল পণ্যে ডিসকাউন্ট এবং পয়েন্ট রয়েছে।</h5>
                     </div>
@@ -87,7 +87,7 @@
                 <div class="team_box team_style1">
                     <div class="team_img">
                         @if($team->image == null)
-                        <img src="{{ url('frontend/images/default_profile.png') }}" alt="team_img1">
+                        <img src="{{ url('assets/frontend/images/default_profile.png') }}" alt="team_img1">
                         @else
                         <img src="{{ url('upload/images', $team->image) }}" alt="team_img1">
                         @endif

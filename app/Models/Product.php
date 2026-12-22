@@ -83,7 +83,7 @@ class Product extends Model
             return asset($path);
         }
 
-        return asset('frontend/images/demo-image.png');
+        return asset('assets/frontend/images/demo-image.png');
     }
 
     /**

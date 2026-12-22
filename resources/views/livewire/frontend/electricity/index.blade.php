@@ -17,7 +17,7 @@
                     style="cursor: pointer; transition: 0.3s; border-radius: 15px;">
                     <div class="category_image mb-3">
                         @if($company->logo == null)
-                        <img src="{{ url('frontend/images/demo.png')}}" class="img-fluid rounded" alt="demo" style="max-height: 80px;">
+                        <img src="{{ url('assets/frontend/images/demo.png')}}" class="img-fluid rounded" alt="demo" style="max-height: 80px;">
                         @else
                         <img src="{{ url('upload/images', $company->logo) }}" class="img-fluid rounded" alt="logo" style="max-height: 80px;">
                         @endif

@@ -17,7 +17,7 @@
                             <a href="{{ $targetUrl }}" wire:navigate class="category-anchor">
                                 <div class="cat-img-container">
                                     @if($category->icon == null)
-                                    <img src="{{ url('frontend/images/demo.png') }}" alt="demo">
+                                    <img src="{{ url('assets/frontend/images/demo.png') }}" alt="demo">
                                     @else
                                     <img src="{{ url('upload/images', $category->image) }}" alt="{{ $category->name }}">
                                     @endif

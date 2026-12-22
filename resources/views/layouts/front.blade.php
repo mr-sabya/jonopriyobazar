@@ -30,48 +30,46 @@
     @endif
 
     <!-- Favicon Icon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ $setting->favicon ? $setting->favicon_url : asset('frontend/images/favicon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ $setting->favicon ? $setting->favicon_url : asset('assets/frontend/images/favicon.png') }}">
     <!-- Animation CSS -->
-    <link rel="stylesheet" href="{{ asset('frontend/css/animate.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/animate.css') }}">
     <!-- Latest Bootstrap min CSS -->
-    <link rel="stylesheet" href="{{ asset('frontend/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/bootstrap/css/bootstrap.min.css') }}">
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap"
         rel="stylesheet">
     <!-- Icon Font CSS -->
-    <link rel="stylesheet" href="{{ asset('frontend/css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/all.min.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('frontend/css/ionicons.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/themify-icons.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/linearicons.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/flaticon.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/simple-line-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/ionicons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/themify-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/linearicons.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/flaticon.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/simple-line-icons.css') }}">
     <!--- owl carousel CSS-->
-    <link rel="stylesheet" href="{{ asset('frontend/owlcarousel/css/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/owlcarousel/css/owl.theme.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/owlcarousel/css/owl.theme.default.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/owlcarousel/css/owl.carousel.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/owlcarousel/css/owl.theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/owlcarousel/css/owl.theme.default.min.css') }}">
     <!-- Magnific Popup CSS -->
-    <link rel="stylesheet" href="{{ asset('frontend/css/magnific-popup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/magnific-popup.css') }}">
     <!-- Slick CSS -->
-    <link rel="stylesheet" href="{{ asset('frontend/css/slick.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/slick-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/slick.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/slick-theme.css') }}">
 
-    <!-- Bootstrap Datatable -->
-    <link rel="stylesheet" href="{{ asset('backend/plugins/jquery-datatable/dataTables.bootstrap4.min.css') }}">
 
     <!-- summernote -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/summernote/summernote-lite.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/frontend/summernote/summernote-lite.min.css')}}">
 
     <!-- Dropify -->
-    <link rel="stylesheet" href="{{ asset('backend/plugins/dropify/css/dropify.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dropify/css/dropify.min.css') }}">
 
     @yield('css')
 
     <!-- Style CSS -->
-    <link rel="stylesheet" href="{{ asset('frontend/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/custom.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/responsive.css') }}">
 
     <style>
         .login_wrap .userinput {
@@ -276,7 +274,7 @@
                             <div class="icon_box icon_box_style2">
 
                                 <div class="icon">
-                                    <img src="{{ url('frontend/images/homdelivery.png')}}" style="width: 50px" />
+                                    <img src="{{ url('assets/frontend/images/homdelivery.png')}}" style="width: 50px" />
                                 </div>
 
                                 <div class="icon_box_content">
@@ -288,7 +286,7 @@
 
                             <div class="icon_box icon_box_style2">
                                 <div class="icon">
-                                    <img src="{{ url('frontend/images/money_back.png')}}" style="width: 50px" />
+                                    <img src="{{ url('assets/frontend/images/money_back.png')}}" style="width: 50px" />
                                 </div>
                                 <div class="icon_box_content">
                                     <h5>10 Day Returns Guarantee</h5>
@@ -296,7 +294,7 @@
                             </div>
                             <div class="icon_box icon_box_style2">
                                 <div class="icon">
-                                    <img src="{{ url('frontend/images/wallet.png')}}" style="width: 50px" />
+                                    <img src="{{ url('assets/frontend/images/wallet.png')}}" style="width: 50px" />
                                 </div>
                                 <div class="icon_box_content">
                                     <h5>Benefit of Credit Wallet</h5>
@@ -340,9 +338,9 @@
                     </div>
                     <div class="col-lg-4">
                         <ul class="footer_payment text-center text-lg-right">
-                            <li><a href="#"><img src="{{ url('frontend/images/visa.png') }}" alt="visa"></a></li>
-                            <li><a href="#"><img src="{{ url('frontend/images/master_card.png') }}" alt="master_card"></a></li>
-                            <li><a href="#"><img src="{{ url('frontend/images/amarican_express.png') }}" alt="amarican_express"></a></li>
+                            <li><a href="#"><img src="{{ url('assets/frontend/images/visa.png') }}" alt="visa"></a></li>
+                            <li><a href="#"><img src="{{ url('assets/frontend/images/master_card.png') }}" alt="master_card"></a></li>
+                            <li><a href="#"><img src="{{ url('assets/frontend/images/amarican_express.png') }}" alt="amarican_express"></a></li>
                         </ul>
                     </div>
                 </div>
@@ -354,35 +352,35 @@
     <a href="#" class="scrollup" style="display: none;"><i class="ion-ios-arrow-up"></i></a>
 
     <!-- Latest jQuery -->
-    <script src="{{ asset('frontend/js/jquery-2.2.4.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/jquery-2.2.4.js') }}"></script>
     <!-- popper min js -->
-    <script src="{{ asset('frontend/js/popper.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/popper.min.js') }}"></script>
     <!-- Latest compiled and minified Bootstrap -->
-    <script src="{{ asset('frontend/bootstrap/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/bootstrap/js/bootstrap.min.js') }}"></script>
     <!-- owl-carousel min js  -->
-    <script src="{{ asset('frontend/owlcarousel/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/owlcarousel/js/owl.carousel.min.js') }}"></script>
     <!-- magnific-popup min js  -->
-    <script src="{{ asset('frontend/js/magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/magnific-popup.min.js') }}"></script>
     <!-- waypoints min js  -->
-    <script src="{{ asset('frontend/js/waypoints.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/waypoints.min.js') }}"></script>
     <!-- parallax js  -->
-    <script src="{{ asset('frontend/js/parallax.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/parallax.js') }}"></script>
     <!-- countdown js  -->
-    <script src="{{ asset('frontend/js/jquery.countdown.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/jquery.countdown.min.js') }}"></script>
     <!-- imagesloaded js -->
-    <script src="{{ asset('frontend/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/imagesloaded.pkgd.min.js') }}"></script>
     <!-- isotope min js -->
-    <script src="{{ asset('frontend/js/isotope.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/isotope.min.js') }}"></script>
     <!-- jquery.dd.min js -->
-    <script src="{{ asset('frontend/js/jquery.dd.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/jquery.dd.min.js') }}"></script>
     <!-- slick js -->
-    <script src="{{ asset('frontend/js/slick.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/slick.min.js') }}"></script>
 
-    <script src="{{ asset('frontend/js/sweetalert.all.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/sweetalert.all.min.js') }}"></script>
 
     <!-- scripts js -->
-    <script src="{{ asset('frontend/js/scripts.js') }}"></script>
-    <script src="{{ asset('frontend/js/custom.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/scripts.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/custom.js') }}"></script>
 
     <script>
         // ajax
@@ -445,9 +443,9 @@
     @endif
 
     @if(!Route::is('login'))
-    <script src="{{ asset('frontend/js/login.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/login.js') }}"></script>
     @endif
-    <script src="{{ asset('frontend/js/cart.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/cart.js') }}"></script>
 
     @yield('script')
 

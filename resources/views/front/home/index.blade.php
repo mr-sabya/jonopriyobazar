@@ -66,7 +66,7 @@
                 <div class="col-xl-3 d-none d-xl-block">
                     <div class="sale-banner">
                         <a class="hover_effect1" href="{{ route('product.index') }}">
-                            <img src="{{ url('frontend/images/side-ban.png') }}" alt="shop_banner_img10">
+                            <img src="{{ url('assets/frontend/images/side-ban.png') }}" alt="shop_banner_img10">
                         </a>
                     </div>
                 </div>

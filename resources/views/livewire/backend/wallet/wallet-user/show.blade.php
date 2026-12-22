@@ -33,7 +33,7 @@
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-body text-center">
                     <div class="position-relative d-inline-block mb-3">
-                        <img src="{{ $user->image ? url('upload/profile_pic', $user->image) : url('frontend/images/profile.png') }}"
+                        <img src="{{ $user->image ? url('upload/profile_pic', $user->image) : url('assets/frontend/images/profile.png') }}"
                             class="rounded-circle shadow" style="width: 120px; height: 120px; object-fit: cover;">
                         <span class="position-absolute bottom-0 end-0 badge rounded-circle p-2 {{ $user->is_varified ? 'bg-success' : 'bg-secondary' }}">
                             <i class="fas {{ $user->is_varified ? 'fa-check' : 'fa-times' }} text-white"></i>

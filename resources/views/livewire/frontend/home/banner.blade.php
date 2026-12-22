@@ -43,7 +43,7 @@
                             <strong>Groceries at your door</strong>
                             <em>৳10 delivery in city <i class="fas fa-arrow-right"></i></em>
                         </span>
-                        <img src="{{ asset('frontend/images/promo-grocery.svg') }}" alt="" loading="lazy">
+                        <img src="{{ asset('assets/frontend/images/promo-grocery.svg') }}" alt="" loading="lazy">
                     </a>
                     <a href="{{ route('user.wallet.index') }}" class="promo-tile tile-gold" wire:navigate>
                         <span class="tile-text">
@@ -51,7 +51,7 @@
                             <strong>বাকীতে কিনুন, সহজে পরিশোধ করুন</strong>
                             <em>Explore wallet <i class="fas fa-arrow-right"></i></em>
                         </span>
-                        <img src="{{ asset('frontend/images/promo-wallet.svg') }}" alt="" loading="lazy">
+                        <img src="{{ asset('assets/frontend/images/promo-wallet.svg') }}" alt="" loading="lazy">
                     </a>
                 </div>
             </div>

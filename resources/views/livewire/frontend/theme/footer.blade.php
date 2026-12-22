@@ -52,9 +52,9 @@
 
             <!-- Promises -->
             <div class="footer-promises">
-                <div><img src="{{ url('frontend/images/homdelivery.png') }}" alt=""><span>Delivery Charge 10 Taka in City</span></div>
-                <div><img src="{{ url('frontend/images/money_back.png') }}" alt=""><span>10 Day Returns Guarantee</span></div>
-                <div><img src="{{ url('frontend/images/wallet.png') }}" alt=""><span>Benefit of Credit Wallet</span></div>
+                <div><img src="{{ url('assets/frontend/images/homdelivery.png') }}" alt=""><span>Delivery Charge 10 Taka in City</span></div>
+                <div><img src="{{ url('assets/frontend/images/money_back.png') }}" alt=""><span>10 Day Returns Guarantee</span></div>
+                <div><img src="{{ url('assets/frontend/images/wallet.png') }}" alt=""><span>Benefit of Credit Wallet</span></div>
             </div>
         </div>
     </div>
@@ -67,9 +67,9 @@
                     <div>Developed By : <a href="https://www.facebook.com/sabya.info" target="_blank" rel="noopener">Sabya Roy</a></div>
                 </div>
                 <ul class="footer-pay">
-                    <li><img src="{{ url('frontend/images/visa.png') }}" alt="visa"></li>
-                    <li><img src="{{ url('frontend/images/master_card.png') }}" alt="master_card"></li>
-                    <li><img src="{{ url('frontend/images/amarican_express.png') }}" alt="amarican_express"></li>
+                    <li><img src="{{ url('assets/frontend/images/visa.png') }}" alt="visa"></li>
+                    <li><img src="{{ url('assets/frontend/images/master_card.png') }}" alt="master_card"></li>
+                    <li><img src="{{ url('assets/frontend/images/amarican_express.png') }}" alt="amarican_express"></li>
                 </ul>
             </div>
         </div>

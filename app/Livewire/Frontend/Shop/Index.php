@@ -65,7 +65,12 @@ class Index extends Component
 
         // ADD SEARCH LOGIC HERE
         if (!empty($this->search)) {
-            $query->where('name', 'like', '%' . $this->search . '%');
+            // Searching shows everything, but in-stock products come first.
+            $query->where('name', 'like', '%' . $this->search . '%')
+                ->orderByDesc('is_stock');
+        } else {
+            // Normal browsing hides out-of-stock products.
+            $query->where('is_stock', 1);
         }
         // Sorting Logic
         switch ($this->sort) {

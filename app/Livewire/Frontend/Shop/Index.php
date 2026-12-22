@@ -70,10 +70,10 @@ class Index extends Component
         // Sorting Logic
         switch ($this->sort) {
             case 'price-low':
-                $query->orderBy('price', 'ASC');
+                $query->orderBy('sale_price', 'ASC');
                 break;
             case 'price-high':
-                $query->orderBy('price', 'DESC');
+                $query->orderBy('sale_price', 'DESC');
                 break;
             case 'name-desc':
                 $query->orderBy('name', 'DESC');

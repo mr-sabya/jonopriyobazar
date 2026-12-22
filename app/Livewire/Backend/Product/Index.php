@@ -27,7 +27,7 @@ class Index extends Component
 
     public function delete($id)
     {
-        $this->authorize('admin.products.destroy');
+        $this->authorize('products');
         $product = Product::findOrFail($id);
 
         if ($product->image) {

@@ -2,7 +2,7 @@
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
             <h5 class="m-0 fw-bold text-primary">Product Inventory</h5>
-            @can('admin.products.create')
+            @can('products')
                 <a href="{{ route('admin.products.create') }}" wire:navigate class="btn btn-primary btn-sm px-3">
                     <i class="fas fa-plus me-1"></i> Add Product
                 </a>
@@ -74,12 +74,12 @@
                                 </td>
                                 <td class="text-end">
                                     <div class="btn-group">
-                                        @can('admin.products.edit')
+                                        @can('products')
                                             <a href="{{ route('admin.products.edit', $product->id) }}" wire:navigate
                                                 class="btn btn-sm btn-outline-secondary border-0"><i
                                                     class="fas fa-edit"></i></a>
                                         @endcan
-                                        @can('admin.products.delete')
+                                        @can('products')
                                             <button
                                                 onclick="confirm('Delete this product?') || event.stopImmediatePropagation()"
                                                 wire:click="delete({{ $product->id }})"

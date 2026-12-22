@@ -29,7 +29,7 @@ class Sidecart extends Component
     public function increment($id)
     {
         $cart = Cart::where('user_id', Auth::id())->find($id);
-        if ($cart && $cart->product->quantity > $cart->quantity) {
+        if ($cart && $cart->stock_limit > $cart->quantity) {
             $cart->increment('quantity');
             $this->dispatch('cartUpdated');
         } else {
@@ -57,7 +57,7 @@ class Sidecart extends Component
     public function render()
     {
         $carts = Auth::check()
-            ? Cart::with('product')->where('user_id', Auth::id())->get()
+            ? Cart::with(['product', 'variant.values'])->where('user_id', Auth::id())->get()
             : collect();
 
         $subtotal = $carts->sum(function ($item) {

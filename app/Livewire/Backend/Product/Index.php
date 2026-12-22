@@ -22,6 +22,7 @@ class Index extends Component
     public $discount = '';     // '', yes, no
     public $points = '';       // '', yes, no
     public $image = '';        // '', yes, no
+    public $type = '';         // '', simple, variable
     public $minPrice = '';
     public $maxPrice = '';
     public $sort = 'newest';
@@ -73,7 +74,7 @@ class Index extends Component
 
     public function resetFilters()
     {
-        $this->reset(['search', 'stock', 'category', 'discount', 'points', 'image', 'minPrice', 'maxPrice']);
+        $this->reset(['search', 'stock', 'category', 'discount', 'points', 'image', 'type', 'minPrice', 'maxPrice']);
         $this->sort = 'newest';
         $this->selected = [];
         $this->selectPage = false;
@@ -125,6 +126,10 @@ class Index extends Component
         $q = Product::query()
             ->with('categories')
             ->withCount('wishlists')
+            ->withCount('variants')
+            ->withCount(['variants as variants_in_stock' => fn($v) => $v->where('is_stock', 1)])
+            ->withMin('variants as var_min', 'sale_price')
+            ->withMax('variants as var_max', 'sale_price')
             ->withSum('orderItems as sold_qty', 'quantity')
             ->withCount('orderItems as order_count');
 
@@ -136,6 +141,8 @@ class Index extends Component
                   ->orWhere('id', $term);
             });
         }
+
+        if ($this->type !== '') { $q->where('type', $this->type); }
 
         if ($this->stock === 'in') { $q->where('is_stock', 1); }
         if ($this->stock === 'out') { $q->where('is_stock', 0); }

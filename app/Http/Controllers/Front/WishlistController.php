@@ -46,9 +46,14 @@ class WishlistController extends Controller
 	public function addCart($id)
 	{
 		$item = Wishlist::where('id', $id)->first();
-		$item->delete();
-
 		$product = Product::where('id', $item->product_id)->first();
+
+		// Variable products need an option picked, which the wishlist cannot do.
+		if ($product && $product->isVariable()) {
+			return response()->json(['error' => 'Please open the product and choose an option.'], 422);
+		}
+
+		$item->delete();
         $check = Cart::where('product_id', $product->id)->where('user_id', Auth::user()->id)->first();
 
         if ($check) {

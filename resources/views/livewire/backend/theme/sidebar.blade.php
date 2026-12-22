@@ -104,6 +104,9 @@
                         <ul class="nav nav-sm flex-column">
                             <li class="nav-item"><a href="{{ route('admin.products.index') }}" class="nav-link {{ Route::is('admin.products.index') ? 'active' : '' }}" wire:navigate>All Products</a></li>
                             <li class="nav-item"><a href="{{ route('admin.products.create') }}" class="nav-link {{ Route::is('admin.products.create') ? 'active' : '' }}" wire:navigate>Add New</a></li>
+                            <li class="nav-item"><a href="{{ route('admin.products.attributes') }}" class="nav-link {{ Route::is('admin.products.attributes') ? 'active' : '' }}" wire:navigate>Attributes</a></li>
+                            <li class="nav-item"><a href="{{ route('admin.products.attribute-values') }}" class="nav-link {{ Route::is('admin.products.attribute-values') ? 'active' : '' }}" wire:navigate>Attribute Values</a></li>
+                            <li class="nav-item"><a href="{{ route('admin.products.attribute-sets') }}" class="nav-link {{ Route::is('admin.products.attribute-sets') ? 'active' : '' }}" wire:navigate>Attribute Sets</a></li>
                         </ul>
                     </div>
                 </li>

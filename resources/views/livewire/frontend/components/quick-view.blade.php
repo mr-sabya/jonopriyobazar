@@ -11,12 +11,41 @@
                     <div class="row">
                         <div class="col-lg-6 col-md-6 mb-3 mb-md-0">
                             <div class="product-image border rounded p-3 text-center bg-light">
-                                <img src="{{ url('upload/images', $product->image) }}" class="img-fluid" style="max-height: 380px; object-fit: contain;">
+                                <img src="{{ $variant ? $variant->image_url : $product->image_url }}" onerror="this.onerror=null;this.src='{{ $product->image_fallback_url }}'" class="img-fluid" style="max-height: 380px; object-fit: contain;">
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6">
                             <div class="pr_detail text-left">
                                 <h4 class="product_title font-weight-bold text-dark">{{ $product->name }}</h4>
+                                @if($product->isVariable())
+                                <div class="product_price d-flex align-items-center mb-3">
+                                    @if($variant)
+                                    <h3 class="price text-danger mr-3 mb-0">৳{{ $variant->sale_price }}</h3>
+                                    @if($variant->actual_price > $variant->sale_price)
+                                    <del class="text-muted mr-3">৳{{ $variant->actual_price }}</del>
+                                    <span class="badge badge-success">{{ $variant->discount_percent }}% Off</span>
+                                    @endif
+                                    @else
+                                    <h5 class="text-muted mb-0">Select an option</h5>
+                                    @endif
+                                </div>
+                                <div class="mb-3">
+                                    <div class="small font-weight-bold text-dark mb-2">Choose option</div>
+                                    <div class="d-flex flex-wrap" style="gap:8px;">
+                                        @foreach($variants as $opt)
+                                        <button type="button" wire:key="opt-{{ $opt->id }}" wire:click="selectVariant({{ $opt->id }})"
+                                            @if(!$opt->is_stock) disabled @endif
+                                            class="btn btn-sm {{ $variantId == $opt->id ? 'btn-success' : 'btn-outline-secondary' }}"
+                                            style="border-radius: 50px; padding: 5px 14px; {{ $opt->is_stock ? '' : 'text-decoration: line-through; opacity:.5;' }}">
+                                            {{ $opt->label }}
+                                        </button>
+                                        @endforeach
+                                    </div>
+                                    @if($variant)
+                                    <div class="small text-muted mt-2">{{ $variant->quantity > 0 ? $variant->quantity.' available' : 'Out of stock' }}</div>
+                                    @endif
+                                </div>
+                                @else
                                 <p class="text-muted mb-2">{{ $product->quantity }}</p>
 
                                 <div class="product_price d-flex align-items-center mb-3">
@@ -28,6 +57,7 @@
                                     <span class="badge badge-success">{{ $product->off }}% Off</span>
                                     @endif
                                 </div>
+                                @endif
 
                                 <div class="pr_desc"></div>
 

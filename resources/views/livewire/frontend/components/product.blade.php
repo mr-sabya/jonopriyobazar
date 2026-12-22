@@ -51,19 +51,41 @@
             <!-- Title & Quantity -->
             <h6 class="product-name mb-1">
                 <a href="javascript:void(0)" wire:click="$dispatch('loadQuickView', { productId: {{ $product->id }} })" class="text-dark text-decoration-none">
-                    {{ $product->name }} ({{ $product->quantity }})
+                    {{ $product->name }}@if(!$product->isVariable()) ({{ $product->quantity }})@endif
                 </a>
             </h6>
 
             <!-- Pricing -->
+            @php
+                $isVariable = $product->isVariable();
+                if ($isVariable) {
+                    $vs = $product->variants->where('is_stock', true);
+                    $vs = $vs->isNotEmpty() ? $vs : $product->variants;
+                    $cheapest = $vs->sortBy('sale_price')->first();
+                    $hasRange = $vs->pluck('sale_price')->unique()->count() > 1;
+                }
+            @endphp
             <div class="product-pricing mb-3">
+                @if($isVariable && $cheapest)
+                    @if($hasRange)<small class="text-muted d-block" style="line-height:1;font-size:11px;">From</small>@endif
+                    <span class="current-price font-weight-bold">৳{{ $cheapest->sale_price }}</span>
+                    @if($cheapest->actual_price > $cheapest->sale_price)
+                    <del class="old-price text-muted ml-2 small">৳{{ $cheapest->actual_price }}</del>
+                    @endif
+                @else
                 <span class="current-price font-weight-bold">৳{{ $product->sale_price }}</span>
                 @if($product->actual_price > $product->sale_price)
                 <del class="old-price text-muted ml-2 small">৳{{ $product->actual_price }}</del>
                 @endif
+                @endif
             </div>
 
-            @if($product->is_stock == 1)
+            @if($product->is_stock == 1 && $isVariable)
+            <button type="button" wire:click="$dispatch('loadQuickView', { productId: {{ $product->id }} })"
+                class="btn btn-add-cart btn-block rounded-pill-custom">
+                <i class="icon-list mr-2"></i> Select Options
+            </button>
+            @elseif($product->is_stock == 1)
             <!-- Add to Cart Button -->
             <button wire:click="addToCart"
                 wire:loading.attr="disabled"

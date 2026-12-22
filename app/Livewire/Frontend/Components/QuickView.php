@@ -12,21 +12,48 @@ class QuickView extends Component
 {
     public $product;
     public $quantity = 1;
+    public $variantId = null;
 
     #[On('loadQuickView')]
     public function loadProduct($productId)
     {
         $this->product = Product::findOrFail($productId);
         $this->quantity = 1;
+        $this->variantId = null;
+
+        if ($this->product->isVariable()) {
+            $first = $this->product->variants()->with('values')->get()->firstWhere('is_stock', true);
+            $this->variantId = $first?->id;
+        }
 
         // Trigger the Bootstrap Modal via JavaScript
         $this->dispatch('show-quickview-modal');
     }
 
+    public function selectVariant($id)
+    {
+        $variant = $this->product->variants()->find($id);
+        if ($variant && $variant->is_stock) {
+            $this->variantId = $variant->id;
+            $this->quantity = 1;
+        }
+    }
+
+    private function currentVariant()
+    {
+        return ($this->product && $this->product->isVariable() && $this->variantId)
+            ? $this->product->variants()->with('values')->find($this->variantId)
+            : null;
+    }
+
     public function increment()
     {
+        $limit = $this->product->isVariable()
+            ? ($this->currentVariant()?->quantity ?? 0)
+            : $this->product->quantity;
+
         // Check stock availability before incrementing
-        if ($this->quantity < $this->product->quantity) {
+        if ($this->quantity < $limit) {
             $this->quantity++;
         } else {
             $this->dispatch('swal', [
@@ -54,8 +81,13 @@ class QuickView extends Component
             return;
         }
 
+        if ($this->product->isVariable() && !$this->variantId) {
+            $this->dispatch('swal', ['icon' => 'error', 'title' => 'Please choose an option first']);
+            return;
+        }
+
         // 2. Call the Cart Model logic (Matches your Product component)
-        $result = Cart::add($this->product->id, $this->quantity);
+        $result = Cart::add($this->product->id, $this->quantity, $this->variantId);
 
         // 3. Handle results
         if ($result === 'out_of_stock') {
@@ -85,6 +117,11 @@ class QuickView extends Component
 
     public function render()
     {
-        return view('livewire.frontend.components.quick-view');
+        return view('livewire.frontend.components.quick-view', [
+            'variants' => ($this->product && $this->product->isVariable())
+                ? $this->product->variants()->with('values')->get()
+                : collect(),
+            'variant' => $this->currentVariant(),
+        ]);
     }
 }

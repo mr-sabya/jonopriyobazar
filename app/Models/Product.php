@@ -16,6 +16,8 @@ class Product extends Model
     protected $fillable = [
         'name',
         'slug',
+        'type',
+        'attribute_set_id',
         'quantity',
         'sale_price',
         'actual_price',
@@ -46,6 +48,24 @@ class Product extends Model
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class);
+    }
+
+    /**
+     * Relationship: Variations (only for variable products).
+     */
+    public function variants(): HasMany
+    {
+        return $this->hasMany(ProductVariant::class)->orderBy('sale_price')->orderBy('id');
+    }
+
+    public function attributeSet()
+    {
+        return $this->belongsTo(AttributeSet::class);
+    }
+
+    public function isVariable(): bool
+    {
+        return $this->type === 'variable';
     }
 
     /**

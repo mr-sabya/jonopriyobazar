@@ -33,6 +33,9 @@ Route::middleware(['auth:admin'])->group(function () {
 
     // Products
     Route::prefix('products')->name('products.')->middleware('permission:products,admin')->group(function () {
+        Route::view('attributes', 'backend.product.attributes')->name('attributes');
+        Route::view('attribute-values', 'backend.product.attribute-values')->name('attribute-values');
+        Route::view('attribute-sets', 'backend.product.attribute-sets')->name('attribute-sets');
         Route::get('/', [App\Http\Controllers\Admin\ProductController::class, 'index'])->name('index');
         Route::get('/create', [App\Http\Controllers\Admin\ProductController::class, 'create'])->name('create');
         Route::get('/{id}/edit', [App\Http\Controllers\Admin\ProductController::class, 'edit'])->name('edit');

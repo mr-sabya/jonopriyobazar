@@ -131,6 +131,10 @@
             beforeSend: function(){
                 $('#add_btn_'+id).html('Adding....');
             },
+            error: function (xhr) {
+                $('#add_btn_'+id).html('Add to Cart');
+                alert((xhr.responseJSON && xhr.responseJSON.error) || 'Could not add this item to the cart.');
+            },
 
             success: function (data) {
                 this_row.closest('tr').remove();

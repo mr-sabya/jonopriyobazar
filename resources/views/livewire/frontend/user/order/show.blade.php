@@ -113,11 +113,13 @@
                                         <td>
                                             <div class="d-flex align-items-center">
                                                 <img src="{{ url('upload/images', $item->product->image) }}" class="rounded mr-3" style="width: 50px; height: 50px; object-fit: cover;">
-                                                <span class="font-weight-bold">{{ $item->product->name }}</span>
+                                                <span class="font-weight-bold">{{ $item->product->name }}@if($item->variant_label) <small class="text-muted">({{ $item->variant_label }})</small>@endif</span>
                                             </div>
                                         </td>
                                         <td class="text-center">
-                                            @if($order->payment_option->value == 'wallet')
+                                            @if($item->variant_label)
+                                            {{ $item->quantity ? $item->price / $item->quantity : $item->price }}৳
+                                            @elseif($order->payment_option->value == 'wallet')
                                             {{ $item->product->actual_price }}৳
                                             @else
                                             {{ $item->product->sale_price }}৳

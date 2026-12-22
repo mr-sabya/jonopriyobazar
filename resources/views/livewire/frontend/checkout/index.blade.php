@@ -92,15 +92,15 @@
                                     @foreach($this->carts as $cart)
                                     <tr>
                                         <td>
-                                            <img src="{{ url('upload/images', $cart->product->image) }}" alt="img" style="width: 50px">
+                                            <img src="{{ $cart->image_url }}" onerror="this.onerror=null;this.src='{{ $cart->product->image_fallback_url }}'" alt="img" style="width: 50px">
                                         </td>
                                         <td>
-                                            {{ $cart->product['name'] }} - {{ $cart->product['quantity'] }}
+                                            {{ $cart->product['name'] }} - {{ $cart->variant ? $cart->variant->label : $cart->product['quantity'] }}
                                             <span class="product-qty">x {{ $cart->quantity }}</span>
                                             <br>
                                             <small class="text-muted">
                                                 @if($payment_option === 'wallet' || $payment_option === 'refer')
-                                                Rate: {{ $cart->product->actual_price }}৳
+                                                Rate: {{ $cart->unit_actual_price }}৳
                                                 @else
                                                 Rate: {{ ($cart->price * $cart->quantity) / $cart->quantity }}৳
                                                 @endif
@@ -108,7 +108,7 @@
                                         </td>
                                         <td style="text-align: right;">
                                             @if($payment_option === 'wallet' || $payment_option === 'refer')
-                                            {{ $cart->product->actual_price * $cart->quantity }}৳
+                                            {{ $cart->unit_actual_price * $cart->quantity }}৳
                                             @else
                                             {{ $cart->price * $cart->quantity }}৳
                                             @endif

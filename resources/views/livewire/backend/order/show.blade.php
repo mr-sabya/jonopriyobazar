@@ -62,14 +62,14 @@
                                         <img src="{{ asset('upload/images/'.$item->product['image']) }}" class="rounded border me-3" width="50" height="50" style="object-fit: cover;">
                                         <div>
                                             <span class="fw-bold d-block text-dark">{{ $item->product['name'] }}</span>
-                                            <small class="text-muted">Stock: {{ $item->product['quantity'] }}</small>
+                                            @if($item->variant_label)<small class="badge bg-light text-dark border">{{ $item->variant_label }}</small>@else<small class="text-muted">Stock: {{ $item->product['quantity'] }}</small>@endif
                                         </div>
                                     </div>
                                 </td>
                                 <td class="fw-bold text-muted">{{ $item->quantity }}</td>
                                 <td class="text-end">
                                     @php
-                                    $unitPrice = $order->payment_option->value == 'wallet' ? $item->product['actual_price'] : $item->product['sale_price'];
+                                    $unitPrice = $item->variant_label ? ($item->quantity ? $item->price / $item->quantity : $item->price) : ($order->payment_option->value == 'wallet' ? $item->product['actual_price'] : $item->product['sale_price']);
                                     @endphp
                                     {{ number_format($unitPrice, 2) }}
                                 </td>

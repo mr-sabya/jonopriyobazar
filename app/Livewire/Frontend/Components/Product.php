@@ -94,6 +94,12 @@ class Product extends Component
             return $this->redirect(route('login'), navigate: true);
         }
 
+        // Variable products need an option chosen first: open the quick view instead.
+        if ($this->product->isVariable()) {
+            $this->dispatch('loadQuickView', productId: $this->product->id);
+            return;
+        }
+
         $result = Cart::add($this->product->id, $this->quantity);
 
         if ($result === 'out_of_stock') {

@@ -37,16 +37,17 @@
                     </div>
 
                     <div class="product-thumb">
-                        <img src="{{ $cart->product->image_url }}" onerror="this.onerror=null;this.src='{{ $cart->product->image_fallback_url }}'" alt="{{ $cart->product->name }}">
+                        <img src="{{ $cart->image_url }}" onerror="this.onerror=null;this.src='{{ $cart->product->image_fallback_url }}'" alt="{{ $cart->product->name }}">
                        
                     </div>
 
                     <div class="product-details flex-grow-1">
-                        <h6 class="product-name" title="{{ $cart->product->name }}">{{ Str::limit($cart->product->name, 30) }}</h6>
+                        <h6 class="product-name" title="{{ $cart->display_name }}">{{ Str::limit($cart->product->name, 30) }}</h6>
+                        @if($cart->variant)<div class="small text-muted" style="margin-top:-2px;">{{ $cart->variant->label }}</div>@endif
                         <div class="price-box">
                             <span class="current-price">{{ number_format($cart->price, 2) }}৳</span>
-                            @if($cart->product->actual_price > $cart->price)
-                            <span class="old-price ml-1"><del>{{ number_format($cart->product->actual_price, 2) }}৳</del></span>
+                            @if($cart->unit_actual_price > $cart->price)
+                            <span class="old-price ml-1"><del>{{ number_format($cart->unit_actual_price, 2) }}৳</del></span>
                             @endif
                         </div>
                         <div class="sub-total font-weight-bold">

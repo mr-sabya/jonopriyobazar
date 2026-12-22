@@ -108,10 +108,12 @@
                                 <tr>
                                     <td>{{ $loop->index+1 }}</td>
                                     
-                                    <td style="text-align: center;">{{ $item->product['name'] }} - {{ $item->product['quantity']}}</td>
+                                    <td style="text-align: center;">{{ $item->product['name'] }} - {{ $item->variant_label ?: $item->product['quantity'] }}</td>
                                     <td style="text-align: center;">{{ $item->quantity }}</td>
                                     <td style="text-align: right;">
-                                        @if($order->payment_option->value == 'wallet')
+                                        @if($item->variant_label)
+                                        {{ $item->quantity ? $item->price / $item->quantity : $item->price }} tk.
+                                        @elseif($order->payment_option->value == 'wallet')
                                         {{ $item->product['actual_price'] }} tk.
                                         @else
                                         {{ $item->product['sale_price'] }} tk.

@@ -102,6 +102,14 @@
                     </select>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6">
+                    <label>Type</label>
+                    <select wire:model.live="type" class="form-select form-select-sm">
+                        <option value="">All</option>
+                        <option value="simple">Simple</option>
+                        <option value="variable">Variable</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
                     <label>Discount</label>
                     <select wire:model.live="discount" class="form-select form-select-sm">
                         <option value="">All</option>
@@ -206,12 +214,17 @@
                                 </td>
                                 <td style="min-width:220px">
                                     <div class="fw-bold">{{ $product->name }}</div>
+                                    @if($product->type === 'variable')<span class="badge bg-info bg-opacity-10 text-info border border-info">Variable &middot; {{ $product->variants_count }} variations</span>@endif
                                     <div class="small text-muted">{{ $product->slug }}</div>
                                     <div class="small text-muted"><i class="far fa-clock me-1"></i>{{ $product->created_at?->format('d M Y') }}</div>
                                 </td>
                                 <td style="min-width:110px">
+                                    @if($product->type === 'variable' && $product->variants_count)
+                                        <div class="text-primary fw-bold">৳{{ number_format($product->var_min) }}@if($product->var_max != $product->var_min) – ৳{{ number_format($product->var_max) }}@endif</div>
+                                    @else
                                     <div class="text-primary fw-bold">৳{{ number_format($product->sale_price) }}</div>
-                                    @if($hasDiscount)
+                                    @endif
+                                    @if($hasDiscount && $product->type !== 'variable')
                                         <del class="text-muted small">৳{{ number_format($product->actual_price) }}</del>
                                         <span class="badge bg-danger">{{ $discPct }}% off</span>
                                         <div class="small text-success">Save ৳{{ number_format($product->actual_price - $product->sale_price) }}</div>
@@ -228,7 +241,9 @@
                                     @else
                                         <span class="stock-pill {{ $product->is_stock ? 'in' : 'out' }}">{{ $product->is_stock ? 'In Stock' : 'Out of Stock' }}</span>
                                     @endcan
-                                    @if($pack !== '' && $pack !== null)
+                                    @if($product->type === 'variable')
+                                        <div class="small text-muted mt-1">{{ $product->variants_in_stock }}/{{ $product->variants_count }} variations in stock</div>
+                                    @elseif($pack !== '' && $pack !== null)
                                         <div class="small text-muted mt-1">Pack: {{ $pack }}</div>
                                     @endif
                                 </td>

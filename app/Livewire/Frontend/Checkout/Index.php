@@ -37,7 +37,7 @@ class Index extends Component
     #[Computed]
     public function carts()
     {
-        return Cart::with('product')->where('user_id', Auth::id())->get();
+        return Cart::with(['product', 'variant.values'])->where('user_id', Auth::id())->get();
     }
 
     public function mount()
@@ -70,7 +70,7 @@ class Index extends Component
         // Use $this->carts to access the computed property
         foreach ($this->carts as $cart) {
             if ($this->payment_option === 'wallet' || $this->payment_option === 'refer') {
-                $tempSubtotal += ($cart->product->actual_price * $cart->quantity);
+                $tempSubtotal += ($cart->unit_actual_price * $cart->quantity);
             } else {
                 $tempSubtotal += $cart->price * $cart->quantity;
             }
@@ -120,7 +120,7 @@ class Index extends Component
         }
 
         // 1. Check if cart is actually populated before starting
-        $cartItems = Cart::with('product')->where('user_id', Auth::id())->get();
+        $cartItems = Cart::with(['product', 'variant.values'])->where('user_id', Auth::id())->get();
 
         if ($cartItems->isEmpty()) {
             $this->dispatch('swal', ['icon' => 'error', 'title' => 'Your cart is empty!']);
@@ -171,13 +171,15 @@ class Index extends Component
                     if (!$cart->product) continue;
 
                     $itemPrice = ($this->payment_option === 'wallet' || $this->payment_option === 'refer')
-                        ? $cart->product->actual_price
+                        ? $cart->unit_actual_price
                         : ($cart->price / $cart->quantity);
 
                     Orderitem::create([
                         'order_id'   => $order->id,
                         'product_id' => $cart->product_id,
-                        'image'      => $cart->product->image,
+                        'variant_id' => $cart->variant_id,
+                        'variant_label' => $cart->variant?->label,
+                        'image'      => $cart->variant?->image ?: $cart->product->image,
                         'quantity'   => $cart->quantity,
                         'price'      => $itemPrice * $cart->quantity,
                     ]);

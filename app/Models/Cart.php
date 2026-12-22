@@ -11,6 +11,7 @@ class Cart extends Model
     protected $fillable = [
         'user_id',
         'product_id',
+        'variant_id',
         'quantity',
         'price'
     ];
@@ -21,6 +22,34 @@ class Cart extends Model
     public function product()
     {
         return $this->belongsTo(Product::class, 'product_id');
+    }
+
+    public function variant()
+    {
+        return $this->belongsTo(ProductVariant::class, 'variant_id');
+    }
+
+    /** "Atta" or "Atta — 2 kg" */
+    public function getDisplayNameAttribute(): string
+    {
+        return $this->variant ? $this->product->name . ' — ' . $this->variant->label : $this->product->name;
+    }
+
+    public function getImageUrlAttribute(): string
+    {
+        return $this->variant ? $this->variant->image_url : $this->product->image_url;
+    }
+
+    /** Per-unit price paid with wallet / refer balance. */
+    public function getUnitActualPriceAttribute()
+    {
+        return $this->variant ? $this->variant->wallet_price : $this->product->actual_price;
+    }
+
+    /** Most units of this line the customer may order. */
+    public function getStockLimitAttribute(): int
+    {
+        return (int) ($this->variant ? $this->variant->quantity : $this->product->quantity);
     }
 
     /**
@@ -35,51 +64,60 @@ class Cart extends Model
     /**
      * Improved static method to add items to cart
      */
-    public static function add($productId, $quantity = 1)
+    public static function add($productId, $quantity = 1, $variantId = null)
     {
         // 1. Ensure User is Logged In (Or handle guest via session if needed)
         if (!Auth::check()) {
-            // Optional: You can redirect or throw an error here
             return false;
         }
 
         $userId = Auth::id();
         $product = Product::find($productId);
-
-        // 2. Validate Product exists and has stock
         if (!$product) return false;
 
-        if ($product->quantity < $quantity) {
-            // You can dispatch a browser event here or return a specific message
+        // 2. Work out which price / stock applies (variation or the product itself)
+        $variant = null;
+        if ($product->isVariable()) {
+            $variant = ProductVariant::where('product_id', $product->id)->find($variantId);
+            if (!$variant) return false;                       // a variation must be chosen
+            if (!$variant->is_stock) return 'out_of_stock';
+            $available = $variant->quantity;
+            $unitPrice = $variant->sale_price;
+        } else {
+            $available = $product->quantity;
+            $unitPrice = $product->sale_price;
+        }
+
+        if ($available < $quantity) {
             return 'out_of_stock';
         }
 
-        // 3. Check if the item already exists in this user's cart
+        // 3. Same product + same variation already in this user's cart?
         $cartItem = self::where('user_id', $userId)
             ->where('product_id', $productId)
+            ->where('variant_id', $variant?->id)
             ->first();
 
         if ($cartItem) {
-            // 4. Update quantity if it exists, but check stock again
             $newQuantity = $cartItem->quantity + $quantity;
 
-            if ($product->quantity < $newQuantity) {
+            if ($available < $newQuantity) {
                 return 'out_of_stock';
             }
 
             $cartItem->increment('quantity', $quantity);
-            // Optional: Update price in case it changed since they first added it
-            $cartItem->update(['price' => $product->sale_price]);
+            $cartItem->update(['price' => $unitPrice]);
 
             return $cartItem;
         }
 
-        // 5. Create new cart entry using sale_price
+        // 4. Create new cart entry
         return self::create([
             'user_id'    => $userId,
             'product_id' => $productId,
+            'variant_id' => $variant?->id,
             'quantity'   => $quantity,
-            'price'      => $product->sale_price,
+            'price'      => $unitPrice,
         ]);
     }
 

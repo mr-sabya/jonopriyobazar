@@ -52,7 +52,7 @@ class MoneyFlowTest extends TestCase
         $this->seq++;
 
         return Product::forceCreate([
-            'name' => 'Product '.$this->seq, 'slug' => 'product-'.$this->seq, 'quantity' => '1kg',
+            'name' => 'Product '.$this->seq, 'slug' => 'product-'.$this->seq, 'quantity' => '100',
             'sale_price' => $price, 'actual_price' => $price, 'point' => $point,
             'image' => 'p.jpg', 'is_stock' => 1, 'added_by' => 1,
         ]);
@@ -221,6 +221,44 @@ class MoneyFlowTest extends TestCase
 
         $this->assertSame(OrderStatus::CANCELED, $order->fresh()->status);
         $this->assertEquals(1000, $user->fresh()->wallet_balance);
+    }
+
+    public function test_ordering_takes_units_out_of_stock_and_cancelling_gives_them_back(): void
+    {
+        $user = $this->customer(['wallet_balance' => 1000]);
+        $this->addressFor($user);
+        $product = $this->product(100);
+        $product->update(['quantity' => '3']);
+        $this->inCart($user, $product, 3);
+
+        $order = $this->placeOrder($user, 'wallet');
+
+        $product->refresh();
+        $this->assertSame(0, (int) $product->getRawOriginal('quantity'));
+        $this->assertFalse($product->is_stock, 'sold out -> marked out of stock');
+
+        Livewire::actingAs($user)->test(CancelOrder::class, ['invoice' => $order->invoice])
+            ->set('reason_id', \App\Models\CancelReason::forceCreate(['name' => 'x'])->id)
+            ->set('is_agree_cancel', true)
+            ->call('submit');
+
+        $product->refresh();
+        $this->assertSame(3, (int) $product->getRawOriginal('quantity'));
+        $this->assertTrue($product->is_stock);
+    }
+
+    public function test_an_order_for_more_than_the_stock_is_refused(): void
+    {
+        $user = $this->customer();
+        $this->addressFor($user);
+        $product = $this->product(100);
+        $product->update(['quantity' => '1']);
+        $this->inCart($user, $product, 2);
+
+        Livewire::actingAs($user)->test(Checkout::class)->call('placeOrder');
+
+        $this->assertSame(0, Order::count());
+        $this->assertSame(1, (int) $product->fresh()->getRawOriginal('quantity'));
     }
 
     public function test_the_wallet_cannot_be_overspent(): void

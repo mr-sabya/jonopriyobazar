@@ -51,7 +51,7 @@
             <!-- Title & Quantity -->
             <h6 class="product-name mb-1">
                 <a href="javascript:void(0)" wire:click="$dispatch('loadQuickView', { productId: {{ $product->id }} })" class="text-dark text-decoration-none">
-                    {{ $product->name }}@if(!$product->isVariable()) ({{ $product->quantity }})@endif
+                    {{ $product->name }}
                 </a>
             </h6>
 

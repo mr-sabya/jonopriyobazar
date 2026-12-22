@@ -69,6 +69,26 @@ class VariableProductTest extends TestCase
         $this->assertSame('out_of_stock', Cart::add($product->id, 1, $v1->id));
     }
 
+    public function test_variation_stock_goes_down_sells_out_and_comes_back(): void
+    {
+        [$product, $v1, $v2] = $this->variableProduct();   // v1 has 5, v2 has 2
+
+        $v2->reduceStock(2);
+        $this->assertFalse($v2->fresh()->is_stock, 'sold out variation is switched off');
+        $this->assertTrue($product->fresh()->is_stock, 'product stays in stock while another variation has stock');
+        $this->assertSame(5, (int) $product->fresh()->getRawOriginal('quantity'));
+
+        $v1->reduceStock(5);
+        $this->assertFalse($product->fresh()->is_stock, 'every variation sold out -> product out of stock');
+
+        $v2->restoreStock(2);
+        $this->assertTrue($product->fresh()->is_stock);
+        $this->assertSame(2, (int) $product->fresh()->getRawOriginal('quantity'));
+
+        $this->expectException(\Exception::class);
+        $v2->reduceStock(3);
+    }
+
     public function test_quick_view_selects_first_in_stock_variation(): void
     {
         [$product, $v1, $v2] = $this->variableProduct();

@@ -244,7 +244,7 @@
                                     @if($product->type === 'variable')
                                         <div class="small text-muted mt-1">{{ $product->variants_in_stock }}/{{ $product->variants_count }} variations in stock</div>
                                     @elseif($pack !== '' && $pack !== null)
-                                        <div class="small text-muted mt-1">Pack: {{ $pack }}</div>
+                                        <div class="small text-muted mt-1">Qty: {{ (int) $pack }}</div>
                                     @endif
                                 </td>
                                 <td style="max-width:200px">

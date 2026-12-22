@@ -69,6 +69,44 @@ class Product extends Model
     }
 
     /**
+     * Take units out of stock (simple products). Marks the product out of stock at 0.
+     * Throws when there is not enough. Call inside a transaction.
+     */
+    public function reduceStock(int $qty): void
+    {
+        $row = static::whereKey($this->id)->lockForUpdate()->first();
+        $have = (int) $row->quantity;
+        if ($have < $qty) {
+            throw new \Exception('Not enough stock for ' . $row->name . ' (only ' . $have . ' left).');
+        }
+        $row->quantity = (string) ($have - $qty);
+        if ($have - $qty <= 0) {
+            $row->is_stock = false;
+        }
+        $row->save();
+    }
+
+    /** Put units back (cancelled order). Back in stock once there is something to sell. */
+    public function restoreStock(int $qty): void
+    {
+        $row = static::whereKey($this->id)->lockForUpdate()->first();
+        $row->quantity = (string) ((int) $row->quantity + $qty);
+        if ((int) $row->quantity > 0) {
+            $row->is_stock = true;
+        }
+        $row->save();
+    }
+
+    /** A variable product mirrors its variations: total stock and "any variation in stock". */
+    public function syncFromVariants(): void
+    {
+        $inStock = $this->variants()->where('is_stock', true)->where('quantity', '>', 0);
+        $this->quantity = (string) $inStock->sum('quantity');
+        $this->is_stock = $inStock->exists();
+        $this->save();
+    }
+
+    /**
      * Relationship: Items in Wishlists.
      */
     public function wishlists(): HasMany

@@ -58,9 +58,11 @@
                                 <input type="number" wire:model="actual_price" class="form-control">
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label fw-bold small">Quantity (Pieces/KG)</label>
-                                <input type="text" wire:model="quantity" class="form-control"
-                                    placeholder="e.g. 100 pcs">
+                                <label class="form-label fw-bold small">Stock Quantity</label>
+                                <input type="number" min="0" step="1" wire:model="quantity"
+                                    class="form-control @error('quantity') is-invalid @enderror" placeholder="e.g. 100">
+                                @error('quantity') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                <div class="form-text">Units available. Goes down when customers order; hits 0 = Out of Stock.</div>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-bold small">% Off</label>

@@ -175,6 +175,9 @@ trait ManagesOrderStatuses
      */
     private function processCancellationReversal($order, $user)
     {
+        // Return the ordered units to stock
+        $order->restoreStock();
+
         // Refund Payment
         if ($order->payment_option === PaymentOption::WALLET) {
             $p = WalletPurchase::where('order_id', $order->id)->first();

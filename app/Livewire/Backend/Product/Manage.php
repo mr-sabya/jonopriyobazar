@@ -40,7 +40,7 @@ class Manage extends Component
             $this->name = $product->name;
             $this->slug = $product->slug;
             $this->description = $product->description;
-            $this->quantity = $product->getRawOriginal('quantity');
+            $this->quantity = (int) $product->getRawOriginal('quantity');
             $this->sale_price = $product->sale_price;
             $this->actual_price = $product->actual_price;
             $this->off = $product->off;
@@ -186,7 +186,7 @@ class Manage extends Component
         } else {
             $rules += [
                 'sale_price' => 'required|numeric',
-                'quantity' => 'required',
+                'quantity' => 'required|integer|min:0',
             ];
         }
         return $rules;
@@ -202,6 +202,11 @@ class Manage extends Component
         ]);
 
         $variable = $this->type === 'variable';
+
+        // Zero stock always means out of stock.
+        foreach ($this->variants as $i => $row) {
+            $this->variants[$i]['is_stock'] = !empty($row['is_stock']) && (int) $row['quantity'] > 0;
+        }
 
         $data = [
             'name' => $this->name,
@@ -232,12 +237,12 @@ class Manage extends Component
             ];
         } else {
             $data += [
-                'quantity' => $this->quantity,
+                'quantity' => (string) (int) $this->quantity,
                 'sale_price' => $this->sale_price,
                 'actual_price' => $this->actual_price,
                 'off' => $this->off,
                 'point' => $this->point,
-                'is_stock' => $this->is_stock ? 1 : 0,
+                'is_stock' => ($this->is_stock && (int) $this->quantity > 0) ? 1 : 0,
             ];
         }
 

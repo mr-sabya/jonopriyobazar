@@ -170,6 +170,13 @@ class Index extends Component
                     // Ensure the product exists to avoid "trying to get property of non-object"
                     if (!$cart->product) continue;
 
+                    // Stock: take the units out now (throws if someone else bought them first)
+                    if ($cart->variant) {
+                        $cart->variant->reduceStock((int) $cart->quantity);
+                    } else {
+                        $cart->product->reduceStock((int) $cart->quantity);
+                    }
+
                     $itemPrice = ($this->payment_option === 'wallet' || $this->payment_option === 'refer')
                         ? $cart->unit_actual_price
                         : ($cart->price / $cart->quantity);

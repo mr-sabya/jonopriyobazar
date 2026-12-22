@@ -63,6 +63,9 @@ class Manage extends Component
                 'status' => OrderStatus::CANCELED->value,
             ]);
 
+            // Return the ordered units to stock
+            $order->restoreStock();
+
             // 2. Handle Wallet Refund
             if ($order->payment_option === PaymentOption::WALLET) {
                 $purchase = WalletPurchase::where('order_id', $order->id)->first();

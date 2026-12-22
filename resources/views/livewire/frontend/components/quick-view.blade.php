@@ -46,8 +46,6 @@
                                     @endif
                                 </div>
                                 @else
-                                <p class="text-muted mb-2">{{ $product->quantity }}</p>
-
                                 <div class="product_price d-flex align-items-center mb-3">
                                     <h3 class="price text-danger mr-3 mb-0">৳{{ $product->sale_price }}</h3>
                                     @if($product->actual_price)

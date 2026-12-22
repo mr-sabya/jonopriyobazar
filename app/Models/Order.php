@@ -41,6 +41,21 @@ class Order extends Model
         return $this->hasMany(Orderitem::class, 'order_id');
     }
 
+    /** Give the ordered units back to stock (used when an order is cancelled). */
+    public function restoreStock(): void
+    {
+        foreach ($this->items()->get() as $item) {
+            $qty = (int) $item->quantity;
+            if ($qty < 1) continue;
+
+            if ($item->variant_id && ($variant = ProductVariant::find($item->variant_id))) {
+                $variant->restoreStock($qty);
+            } elseif ($item->product_id && ($product = Product::find($item->product_id))) {
+                $product->restoreStock($qty);
+            }
+        }
+    }
+
     public function customer()
     {
         return $this->belongsTo(User::class, 'user_id')->withDefault([

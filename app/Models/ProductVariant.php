@@ -31,6 +31,31 @@ class ProductVariant extends Model
             ->orderBy('attribute_values.id');
     }
 
+    public function reduceStock(int $qty): void
+    {
+        $row = static::whereKey($this->id)->lockForUpdate()->first();
+        if ((int) $row->quantity < $qty) {
+            throw new \Exception('Not enough stock for ' . $row->product->name . ' (' . $row->label . '), only ' . $row->quantity . ' left.');
+        }
+        $row->quantity -= $qty;
+        if ($row->quantity <= 0) {
+            $row->is_stock = false;
+        }
+        $row->save();
+        $row->product->syncFromVariants();
+    }
+
+    public function restoreStock(int $qty): void
+    {
+        $row = static::whereKey($this->id)->lockForUpdate()->first();
+        $row->quantity += $qty;
+        if ($row->quantity > 0) {
+            $row->is_stock = true;
+        }
+        $row->save();
+        $row->product->syncFromVariants();
+    }
+
     /** "1 Liter", "Red / 2 kg" */
     public function getLabelAttribute(): string
     {

@@ -95,7 +95,7 @@
                                             <img src="{{ $cart->image_url }}" onerror="this.onerror=null;this.src='{{ $cart->product->image_fallback_url }}'" alt="img" style="width: 50px">
                                         </td>
                                         <td>
-                                            {{ $cart->product['name'] }} - {{ $cart->variant ? $cart->variant->label : $cart->product['quantity'] }}
+                                            {{ $cart->product['name'] }}@if($cart->variant) - {{ $cart->variant->label }}@endif
                                             <span class="product-qty">x {{ $cart->quantity }}</span>
                                             <br>
                                             <small class="text-muted">

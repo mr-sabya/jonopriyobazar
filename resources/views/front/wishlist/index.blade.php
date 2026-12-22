@@ -30,7 +30,7 @@
                                     <td class="product-thumbnail">
                                         <img src="{{ url('upload/images', $list->product['image'])}}" alt="product1">
                                     </td>
-                                    <td class="product-name" data-title="Product">{{ $list->product['name'] }} - {{ $list->product['quantity'] }}</td>
+                                    <td class="product-name" data-title="Product">{{ $list->product['name'] }}</td>
                                     <td class="product-price" data-title="Price">
                                         ৳{{ $list->product['sale_price'] }} 
                                         @if($list->product['actual_price'] != null)

@@ -108,7 +108,7 @@
                                 <tr>
                                     <td>{{ $loop->index+1 }}</td>
                                     
-                                    <td style="text-align: center;">{{ $item->product['name'] }} - {{ $item->variant_label ?: $item->product['quantity'] }}</td>
+                                    <td style="text-align: center;">{{ $item->product['name'] }}@if($item->variant_label) - {{ $item->variant_label }}@endif</td>
                                     <td style="text-align: center;">{{ $item->quantity }}</td>
                                     <td style="text-align: right;">
                                         @if($item->variant_label)
